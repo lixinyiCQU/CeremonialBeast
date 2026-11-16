@@ -74,7 +74,7 @@
     "CEREMONIALBEAST-ADAPTIVE_BODY_POWER.smartDescription":  "You no longer lose temporary [gold]Dexterity[/gold] or [gold]Strength[/gold] from [gold]Plow[/gold].",
     "CEREMONIALBEAST-BEHEMOTH_PHYSIQUE_POWER.title":  "Behemoth Physique",
     "CEREMONIALBEAST-BEHEMOTH_PHYSIQUE_POWER.description":  "Whenever you lose HP, reduce the HP lost.",
-    "CEREMONIALBEAST-BEHEMOTH_PHYSIQUE_POWER.smartDescription":  "Whenever you lose HP, reduce the HP lost by [blue]{RealReduction}[/blue].",
+    "CEREMONIALBEAST-BEHEMOTH_PHYSIQUE_POWER.smartDescription":  "Whenever you lose HP, reduce the HP lost by [blue]{Amount}[/blue].",
     "CEREMONIALBEAST-BREAKING_CHAINS_POWER.title":  "Breaking Chains",
     "CEREMONIALBEAST-BREAKING_CHAINS_POWER.description":  "At the start of your turn, add [gold]NOPE[/gold] into your [gold]Hand[/gold].",
     "CEREMONIALBEAST-BREAKING_CHAINS_POWER.smartDescription":  "At the start of your turn, add [blue]{Amount}[/blue] [gold]NOPE[/gold] into your [gold]Hand[/gold].",

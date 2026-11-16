@@ -16,6 +16,7 @@ packages/
 *.deps.json
 *.runtimeconfig.json
 *.lscache
+*.log
 
 # Local paths and IDE state
 Directory.Build.props

@@ -27,7 +27,7 @@ The project is currently in early development. Balance, localization, and compat
 ### To play
 
 - Slay the Spire 2 with mod support enabled.
-- [BaseLib-StS2](https://github.com/Alchyr/BaseLib-StS2) 3.4.5 or newer.
+- [BaseLib-StS2](https://github.com/Alchyr/BaseLib-StS2) 3.4.8 or newer.
 
 ### To build
 
@@ -87,7 +87,7 @@ dotnet publish CeremonialBeast.csproj -c Release
 
 The project copies build output to `<Slay the Spire 2>/mods/CeremonialBeast/`.
 
-For a clean GitHub Release ZIP, checksum, release gates, and tagging instructions, see [docs/RELEASING.md](docs/RELEASING.md). The player ZIP contains only the DLL, PCK, and mod manifest.
+For distribution, package only `CeremonialBeast.dll`, `CeremonialBeast.pck`, and `CeremonialBeast.json` from the game's `mods/CeremonialBeast/` directory after publishing. Build caches and development tools are not part of the player package.
 
 
 ## Project structure

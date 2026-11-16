@@ -11,6 +11,9 @@ namespace CeremonialBeast.CeremonialBeastCode.Powers;
 // 修复 1：重命名为 StampedeDrawListenerPower，避开与原版游戏重名
 public class StampedeDrawListenerPower : CeremonialBeastPower
 {
+    public override string CustomPackedIconPath => "res://CeremonialBeast/images/powers/vigorous_swift_power.png";
+    public override string CustomBigIconPath => "res://CeremonialBeast/images/powers/big/vigorous_swift_power.png";
+
     public override PowerType Type => PowerType.Buff;
     
     public override PowerStackType StackType => PowerStackType.Counter;

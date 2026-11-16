@@ -126,7 +126,7 @@ public class CeremonialBeast : PlaceholderCharacterModel
         Creature creature)
     {
         if (controller.BoundObject is Node2D body)
-            body.GetParent().AddChild(new BeastStatusVfx { Creature = creature });
+            BeastStatusVfx.Attach(body, creature);
 
         AnimState idleState = new AnimState("idle_loop", isLooping: true);
         AnimState castState = new AnimState("shrill");

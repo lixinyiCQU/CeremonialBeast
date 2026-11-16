@@ -14,6 +14,9 @@ namespace CeremonialBeast.CeremonialBeastCode.Powers;
 
 public class SacrificeBloodPower : CeremonialBeastPower
 {
+    public override string CustomPackedIconPath => "res://CeremonialBeast/images/powers/sacrificial_surge_power.png";
+    public override string CustomBigIconPath => "res://CeremonialBeast/images/powers/big/sacrificial_surge_power.png";
+
     public override PowerType Type => PowerType.Buff;
     // 使用 None 隐藏右下角的数字，让它看起来像是一个纯粹的状态标记
     public override PowerStackType StackType => PowerStackType.None;

@@ -27,7 +27,7 @@
 ### 游玩
 
 - 已启用 Mod 支持的《杀戮尖塔 2》。
-- [BaseLib-StS2](https://github.com/Alchyr/BaseLib-StS2) 3.4.5 或更高版本。
+- [BaseLib-StS2](https://github.com/Alchyr/BaseLib-StS2) 3.4.8 或更高版本。
 
 ## 安装方法
 
@@ -81,7 +81,7 @@ dotnet publish CeremonialBeast.csproj -c Release
 
 项目会将构建结果复制到 `<Slay the Spire 2>/mods/CeremonialBeast/`。
 
-生成干净的 GitHub Release 安装包、校验文件及版本标签的完整步骤见 [docs/RELEASING.md](docs/RELEASING.md)。玩家安装包只包含 DLL、PCK 和 Mod 清单。
+发布后，将游戏 `mods/CeremonialBeast/` 目录中的 `CeremonialBeast.dll`、`CeremonialBeast.pck` 和 `CeremonialBeast.json` 打包即可。玩家安装包不包含构建缓存或开发工具。
 
 ## 项目结构
 

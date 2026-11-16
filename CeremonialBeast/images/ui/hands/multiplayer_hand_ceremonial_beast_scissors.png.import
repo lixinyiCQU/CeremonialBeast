@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://civ8acjfdb0vv"
-path="res://.godot/imported/flurryof_hooves.png-9314cf43eb71aa0b66edd756da0287d8.ctex"
+uid="uid://b1awxk47iyxmo"
+path="res://.godot/imported/multiplayer_hand_ceremonial_beast_scissors.png-f3213b19752e2f27b37881abd3649741.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://CeremonialBeast/images/card_portraits/big/flurryof_hooves.png"
-dest_files=["res://.godot/imported/flurryof_hooves.png-9314cf43eb71aa0b66edd756da0287d8.ctex"]
+source_file="res://CeremonialBeast/images/ui/hands/multiplayer_hand_ceremonial_beast_scissors.png"
+dest_files=["res://.godot/imported/multiplayer_hand_ceremonial_beast_scissors.png-f3213b19752e2f27b37881abd3649741.ctex"]
 
 [params]
 
