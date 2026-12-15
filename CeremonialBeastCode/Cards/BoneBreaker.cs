@@ -35,6 +35,7 @@ public class BoneBreaker() : CeremonialBeastCard(0, CardType.Attack, CardRarity.
             
         // 第二步：减少敌人力量
         await PowerCmd.Apply<StrengthPower>(
+            choiceContext,
             play.Target!, 
             -DynamicVars[nameof(StrengthPower)].BaseValue, // 取变量的负值
             Owner.Creature, 

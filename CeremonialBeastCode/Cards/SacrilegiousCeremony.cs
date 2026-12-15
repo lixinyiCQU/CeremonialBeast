@@ -34,7 +34,7 @@ public sealed class SacrilegiousCeremony : CeremonialBeastCard
         
         
         // 挂载亵渎仪式状态（标记型 Power）
-        await PowerCmd.Apply<SacrilegiousCeremonyPower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+        await PowerCmd.Apply<SacrilegiousCeremonyPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

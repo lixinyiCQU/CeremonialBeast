@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="HookStubs.cs" />
+    <Compile Include="../../CeremonialBeastCode/Relics/RustedCopperBell.cs" Link="Production/RustedCopperBell.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/RainDancePower.cs" Link="Production/RainDancePower.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/GigantificationPower.cs" Link="Production/GigantificationPower.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/RingingPower.cs" Link="Production/RingingPower.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/SacrificeBloodPower.cs" Link="Production/SacrificeBloodPower.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/DanceOfDeathPower.cs" Link="Production/DanceOfDeathPower.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/PlowPower.cs" Link="Production/PlowPower.cs" />
+    <Compile Include="../../CeremonialBeastCode/Powers/TipharethPower.cs" Link="Production/TipharethPower.cs" />
+  </ItemGroup>
+</Project>

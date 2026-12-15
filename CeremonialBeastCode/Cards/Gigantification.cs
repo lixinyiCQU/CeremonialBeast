@@ -36,7 +36,7 @@ public class Gigantification() : CeremonialBeastCard(3, CardType.Power, CardRari
         // ==========================================
         // 2. UI 交接：通知底层施加 1 层巨兽化能力（这样界面就会显示清爽的层数）
         // ==========================================
-        await PowerCmd.Apply<GigantificationPower>(creature, 1m, creature, this);
+        await PowerCmd.Apply<GigantificationPower>(choiceContext, creature, 1m, creature, this);
     }
 
     protected override void OnUpgrade()

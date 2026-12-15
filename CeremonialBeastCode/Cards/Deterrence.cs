@@ -30,7 +30,7 @@ public sealed class Deterrence : CeremonialBeastCard
 
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<DeterrencePower>(base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<DeterrencePower>(choiceContext, base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

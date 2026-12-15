@@ -41,7 +41,7 @@ public sealed class EndurePain : CeremonialBeastCard
         await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
 
         // 2. 挂载本回合专属的“痛苦忍耐”状态，层数传入我们定义的 PlowAmount (即 1m)
-        await PowerCmd.Apply<EndurePainPower>(base.Owner.Creature, base.DynamicVars[_plowKey].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<EndurePainPower>(choiceContext, base.Owner.Creature, base.DynamicVars[_plowKey].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

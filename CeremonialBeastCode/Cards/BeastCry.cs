@@ -39,7 +39,7 @@ public sealed class BeastCry : CeremonialBeastCard
             .Execute(choiceContext);
 
         // 2. 将【昏眩】状态施加给目标敌人 (cardPlay.Target)
-        await PowerCmd.Apply<StunMarkPower>(cardPlay.Target!, base.DynamicVars["StunMarkPower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<StunMarkPower>(choiceContext, cardPlay.Target!, base.DynamicVars["StunMarkPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

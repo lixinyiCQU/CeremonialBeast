@@ -46,6 +46,7 @@ public class WildSurge() : CeremonialBeastCard(1, CardType.Attack, CardRarity.Un
             if (plowStacks > 0)
             {
                 await PowerCmd.Apply<WildSurgePower>(
+                    choiceContext,
                     base.Owner.Creature, 
                     plowStacks, 
                     base.Owner.Creature, 

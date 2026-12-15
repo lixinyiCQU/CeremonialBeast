@@ -59,6 +59,7 @@ public class BlessingManager : CustomSingletonModel
         {
             // 给玩家自身赋予一层 Ringing 状态，记得写 1m 满足底层参数要求
             await PowerCmd.Apply<RingingPower>(
+                choiceContext,
                 card.Owner.Creature, 
                 1m, 
                 card.Owner.Creature, 

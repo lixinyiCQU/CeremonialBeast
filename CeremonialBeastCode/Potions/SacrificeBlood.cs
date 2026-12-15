@@ -23,9 +23,11 @@ public class SacrificeBlood : CeremonialBeastPotion
     {
         // 饮用后，给玩家挂载“吸血”状态预备拦截
         await PowerCmd.Apply<SacrificeBloodPower>(
+            choiceContext,
             Owner.Creature,
             1m, // 只需要触发一次，1 层即可
-            Owner.Creature
+            Owner.Creature,
+            null
         );
     }
 }

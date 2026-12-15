@@ -30,7 +30,7 @@ public class Reverberance() : CeremonialBeastCard(2, CardType.Attack, CardRarity
             .Execute(choiceContext);
 
         // 施加我们的自定义状态：下一张 Ringing 牌免费
-        await PowerCmd.Apply<FreeRingingPower>(Owner.Creature, 1m, Owner.Creature, this);
+        await PowerCmd.Apply<FreeRingingPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

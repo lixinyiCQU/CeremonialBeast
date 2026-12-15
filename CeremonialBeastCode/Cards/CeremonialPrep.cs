@@ -29,11 +29,11 @@ public sealed class CeremonialPrep : CeremonialBeastCard
         // 根据是否升级挂载对应的 Power
         if (base.IsUpgraded)
         {
-            await PowerCmd.Apply<CeremonialPrepUpgradedPower>(base.Owner.Creature, base.DynamicVars[_plays].BaseValue, base.Owner.Creature, this);
+            await PowerCmd.Apply<CeremonialPrepUpgradedPower>(choiceContext, base.Owner.Creature, base.DynamicVars[_plays].BaseValue, base.Owner.Creature, this);
         }
         else
         {
-            await PowerCmd.Apply<CeremonialPrepPower>(base.Owner.Creature, base.DynamicVars[_plays].BaseValue, base.Owner.Creature, this);
+            await PowerCmd.Apply<CeremonialPrepPower>(choiceContext, base.Owner.Creature, base.DynamicVars[_plays].BaseValue, base.Owner.Creature, this);
         }
     }
 

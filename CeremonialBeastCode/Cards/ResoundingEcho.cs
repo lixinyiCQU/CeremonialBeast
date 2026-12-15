@@ -37,6 +37,7 @@ public sealed class ResoundingEcho : CeremonialBeastCard
 
         // 挂载状态
         await PowerCmd.Apply<ResoundingEchoPower>(
+            choiceContext,
             base.Owner.Creature, 
             powerAmount, 
             base.Owner.Creature, 

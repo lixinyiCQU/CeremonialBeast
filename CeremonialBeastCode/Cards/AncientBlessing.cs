@@ -22,7 +22,7 @@ public sealed class AncientBlessing : CeremonialBeastCard
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         // 挂载远古神恩状态，默认 1 层（每回合附魔 1 张）
-        await PowerCmd.Apply<AncientBlessingPower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+        await PowerCmd.Apply<AncientBlessingPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

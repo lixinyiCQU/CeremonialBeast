@@ -38,6 +38,7 @@ public sealed class DormancyPower : CeremonialBeastPower
 
         Flash();
         DormancyActivePower? activePower = await PowerCmd.Apply<DormancyActivePower>(
+            choiceContext,
             base.Owner,
             base.Amount,
             base.Owner,

@@ -18,6 +18,7 @@ public class SoulOfWhiteStag() : CeremonialBeastCard(1, CardType.Power, CardRari
     {
         // 施加“白鹿之魂”能力状态
         await PowerCmd.Apply<SoulOfWhiteStagPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars["HealBonus"].BaseValue, 
             Owner.Creature, 

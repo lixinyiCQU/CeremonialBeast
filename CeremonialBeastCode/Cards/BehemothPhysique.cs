@@ -38,6 +38,7 @@ public sealed class BehemothPhysique : CeremonialBeastCard
 
         // 同步能力层数，让状态栏直接显示累计减伤值。
         await PowerCmd.Apply<BehemothPhysiquePower>(
+            choiceContext,
             base.Owner.Creature, 
             reductionToAdd, 
             base.Owner.Creature, 

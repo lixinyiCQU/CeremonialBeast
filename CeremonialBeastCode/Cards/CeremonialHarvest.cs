@@ -59,12 +59,12 @@ public sealed class CeremonialHarvest : CeremonialBeastCard
             var deckCards = PileType.Deck.GetPile(player).Cards;
 
             // ==========================================
-            // ✨ 核心修复 1：严格排他性过滤
-            // 只要身上有任何附魔 (Enchantment != null)，就绝对不允许再次被附魔。
-            // 同时彻底删除了“如果没有未附魔的牌，就退而求其次”的备用逻辑。
+            // Follow enchantment eligibility before choosing: curses, statuses and
+            // other ineligible cards must never reach CardCmd.Enchant.
             // ==========================================
+            var enchantment = ModelDb.Enchantment<AccumulateEnchantment>();
             var validCards = deckCards
-                .Where(c => c.Enchantment == null && (c.DeckVersion == null || c.DeckVersion.Enchantment == null))
+                .Where(c => enchantment.CanEnchant(c) && (c.DeckVersion == null || c.DeckVersion.Enchantment == null))
                 .ToList();
 
             if (validCards.Any())

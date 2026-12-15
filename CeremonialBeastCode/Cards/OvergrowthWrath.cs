@@ -41,6 +41,7 @@ public class OvergrowthWrath() : CeremonialBeastCard(2, CardType.Attack, CardRar
             if (currentPlowStacks > 0)
             {
                 await PowerCmd.Apply<PlowPower>(
+                    choiceContext,
                     base.Owner.Creature, 
                     currentPlowStacks, 
                     base.Owner.Creature, 

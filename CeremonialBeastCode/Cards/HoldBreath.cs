@@ -40,6 +40,7 @@ public sealed class HoldBreath() : CeremonialBeastCard(0, CardType.Skill, CardRa
             // 情况 A：如果在 Ringing 状态下打出，效果切换为“保留手牌”
             // 提示：RetainHandPower 是官方底层状态，1m 代表本回合生效
             await PowerCmd.Apply<RetainHandPower>(
+                choiceContext,
                 base.Owner.Creature, 
                 1m, 
                 base.Owner.Creature, 
@@ -50,6 +51,7 @@ public sealed class HoldBreath() : CeremonialBeastCard(0, CardType.Skill, CardRa
         {
             // 情况 B：在非 Ringing 状态下打出，进入 Ringing
             await PowerCmd.Apply<CeremonialBeast.CeremonialBeastCode.Powers.RingingPower>(
+                choiceContext,
                 base.Owner.Creature, 
                 1m, 
                 base.Owner.Creature, 

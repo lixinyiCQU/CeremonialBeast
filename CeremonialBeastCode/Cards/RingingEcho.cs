@@ -27,9 +27,9 @@ public class RingingEcho() : CeremonialBeastCard(1, CardType.Attack, CardRarity.
         new RepeatVar(1), 
         new CalculationBaseVar(0m),
         new CalculationExtraVar(1m),
-        // 动态计算：基础 1 次 + 本场战斗进入 Ringing 的次数
+        // 仅计算本角色在本场战斗进入 Ringing 的次数。
         new CalculatedVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => 
-            RingingPower.RingingCountThisCombat.Get(card.Owner.Creature.CombatState!)
+            RingingPower.GetRingingCount(card.Owner.Creature)
         )
     ];
 

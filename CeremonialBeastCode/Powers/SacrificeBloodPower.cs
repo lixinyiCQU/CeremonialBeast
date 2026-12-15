@@ -24,9 +24,9 @@ public class SacrificeBloodPower : CeremonialBeastPower
     // ✨ 核心追踪变量：记录当前这张攻击牌造成的总未被格挡伤害
     private decimal _totalUnblockedDamage = 0m;
 
-    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource)
     {
-        await base.AfterDamageReceived(choiceContext, target, result, props, dealer, cardSource);
+        await base.AfterDamageGiven(choiceContext, dealer, result, props, target, cardSource);
 
         // 1. 伤害来源必须是玩家本体
         if (dealer != base.Owner) return;

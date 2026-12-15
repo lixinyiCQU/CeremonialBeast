@@ -31,14 +31,13 @@ public sealed class RainDancePower : CeremonialBeastPower
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         // 只有当状态还没触发过时才给属性（严格保证只触发一次）
-        if (!_hasTriggered)
+        if (player.Creature == base.Owner && !_hasTriggered)
         {
-            // 获得真实的属性层数
-            await PowerCmd.Apply<StrengthPower>(base.Owner, base.Amount, base.Owner, null);
-            await PowerCmd.Apply<DexterityPower>(base.Owner, base.Amount, base.Owner, null);
-
-            // 标记已触发，准备在回合结束时没收
             _hasTriggered = true;
+            // 获得真实的属性层数
+            await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner, base.Amount, base.Owner, null);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, base.Owner, base.Amount, base.Owner, null);
+
         }
     }
 
@@ -49,8 +48,8 @@ public sealed class RainDancePower : CeremonialBeastPower
         if (_hasTriggered && side == base.Owner.Side)
         {
             // 核心技巧：向 Apply 传入负数 ( -base.Amount ) 即可完美扣除对应的属性
-            await PowerCmd.Apply<StrengthPower>(base.Owner, -base.Amount, base.Owner, null);
-            await PowerCmd.Apply<DexterityPower>(base.Owner, -base.Amount, base.Owner, null);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, base.Owner, -base.Amount, base.Owner, null);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, base.Owner, -base.Amount, base.Owner, null);
 
             // 临时属性扣除完毕，销毁祈雨状态本身，完成闭环
             await PowerCmd.Remove(this);

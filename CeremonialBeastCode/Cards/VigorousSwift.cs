@@ -45,7 +45,7 @@ public sealed class VigorousSwift : CeremonialBeastCard
 
         if (cardPlay.Card == this && cardPlay.Card.Owner == base.Owner)
         {
-            await PowerCmd.Apply<VigorousSwiftPower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+            await PowerCmd.Apply<VigorousSwiftPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
         }
     }
 

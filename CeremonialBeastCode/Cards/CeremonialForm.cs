@@ -26,7 +26,7 @@ public sealed class CeremonialForm : CeremonialBeastCard
     {
 
         // 1. 施加《仪式形态》状态
-        await PowerCmd.Apply<CeremonialFormPower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+        await PowerCmd.Apply<CeremonialFormPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
 
         // 2. 💡 核心赋值逻辑：找到刚挂上去的状态，把升级标记传给它！
         var appliedPower = base.Owner.Creature.GetPower<CeremonialFormPower>();

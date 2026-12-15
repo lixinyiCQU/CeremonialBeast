@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers; // 必须引入以使用 WeakPower
 using MegaCrit.Sts2.Core.ValueProps;
+using BeastCharacter = CeremonialBeast.CeremonialBeastCode.Character.CeremonialBeast;
 
 namespace CeremonialBeast.CeremonialBeastCode.Cards;
 
@@ -27,14 +28,19 @@ public class AntlerToss() : CeremonialBeastCard(2, CardType.Attack, CardRarity.C
         if (play.Target != null)
         {
             // 1. 结算高额物理伤害
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, play)
-                .Targeting(play.Target)
-                // 使用重型打击特效和音效，表现出被角顶飞的力度
-                .Execute(choiceContext);
+            var attack = DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .FromCard(this, play)
+                .Targeting(play.Target);
+            if (Owner.Character is BeastCharacter)
+            {
+                attack.WithAttackerAnim("AntlerToss", Owner.Character.AttackAnimDelay)
+                    .WithAttackerFx(sfx: Owner.Character.AttackSfx);
+            }
+            await attack.Execute(choiceContext);
 
             // 2. 施加虚弱状态
             await PowerCmd.Apply<WeakPower>(
+                choiceContext,
                 play.Target, 
                 DynamicVars["WeakPower"].BaseValue, 
                 base.Owner.Creature, 

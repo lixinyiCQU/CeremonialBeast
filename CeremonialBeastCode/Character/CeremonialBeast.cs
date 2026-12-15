@@ -126,60 +126,11 @@ public class CeremonialBeast : PlaceholderCharacterModel
         Creature creature)
     {
         if (controller.BoundObject is Node2D body)
+        {
             BeastStatusVfx.Attach(body, creature);
-
-        AnimState idleState = new AnimState("idle_loop", isLooping: true);
-        AnimState castState = new AnimState("shrill");
-        
-        AnimState attackState = new AnimState("attack");
-        AnimState hitState = new AnimState("hurt");
-        AnimState deadState = new AnimState("die");
-        AnimState plowEndDeadState = new AnimState("plow_end_die");
-        
-        AnimState stunState = new AnimState("stun");
-        AnimState stunLoopState = new AnimState("stun_loop", isLooping: true);
-        AnimState wakeUpState = new AnimState("wake_up");
-
-        AnimState plowState = new AnimState("plow");
-        AnimState plowEndState = new AnimState("plow_end");
-
-        idleState.AddBranch("Plow", plowState);
-        castState.NextState = idleState;
-        
-        attackState.NextState = idleState;
-        hitState.NextState = idleState;
-        
-        stunState.NextState = stunLoopState;   
-        wakeUpState.NextState = idleState;    
-        plowState.AddBranch("EndPlow", plowEndState);
-        plowEndState.NextState = idleState;
-
-        CreatureAnimator creatureAnimator = new CreatureAnimator(idleState, controller);
-        
-        creatureAnimator.AddAnyState("Cast", castState);
-        creatureAnimator.AddAnyState("Attack", attackState);
-        creatureAnimator.AddAnyState("Hit", hitState);
-        
-        creatureAnimator.AddAnyState("Stun", stunState);
-        creatureAnimator.AddAnyState("Unstun", wakeUpState);
-
-        creatureAnimator.AddAnyState("Plow", plowState);
-        creatureAnimator.AddAnyState("EndPlow", plowEndState);
-        creatureAnimator.AddAnyState("PlowCharge", plowState);
-        creatureAnimator.AddAnyState("PlowHit", hitState);
-        creatureAnimator.AddAnyState("Dead", deadState);
-        creatureAnimator.AddAnyState("PlowDead", plowEndDeadState);
-
-        idleState.AddBranch("Hit", hitState);
-        castState.AddBranch("Hit", hitState);
-        hitState.AddBranch("Hit", hitState);
-        attackState.AddBranch("Hit", hitState);
-        plowState.AddBranch("Hit", hitState);
-        plowEndState.AddBranch("Hit", hitState);
-        stunState.AddBranch("Hit", hitState);
-        stunLoopState.AddBranch("Hit", hitState);
-        wakeUpState.AddBranch("Hit", hitState);
-        
-        return creatureAnimator;
+            BeastPoseAnimator pose = BeastPoseAnimator.Attach(body, controller, creature, AttackAnimDelay);
+            return BeastAnimator.Create(controller, creature, pose.PrepareAntlerToss);
+        }
+        return BeastAnimator.Create(controller, creature);
     }
 }

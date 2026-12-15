@@ -122,5 +122,8 @@
     "CEREMONIALBEAST-RITUAL_RELAY_POWER.smartDescription":  "Your next card is played [blue]{Amount}[/blue] additional times. Then gain [gold]Ringing[/gold].",
     "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.title":  "Vigorous Swift",
     "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.description":  "After the next card you play this turn, enter [gold]Ringing[/gold].",
-    "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.smartDescription":  "After the next [blue]{Amount}[/blue] cards you play this turn, enter [gold]Ringing[/gold]."
+    "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.smartDescription":  "After the next [blue]{Amount}[/blue] cards you play this turn, enter [gold]Ringing[/gold].",
+    "CEREMONIALBEAST-TIPHARETH_POWER.title":  "Tiphareth",
+    "CEREMONIALBEAST-TIPHARETH_POWER.description":  "Whenever you heal HP, all other living players heal half that amount, rounded up. Healing shared this way does not trigger Tiphareth.",
+    "CEREMONIALBEAST-TIPHARETH_POWER.smartDescription":  "Whenever you heal HP, all other living players heal half that amount, rounded up. Healing shared this way does not trigger Tiphareth."
 }

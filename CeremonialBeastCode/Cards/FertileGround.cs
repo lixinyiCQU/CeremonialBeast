@@ -23,7 +23,7 @@ public sealed class FertileGround : CeremonialBeastCard
 
 	protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		await PowerCmd.Apply<FertileGroundPower>(((CardModel)this).Owner.Creature, ((CardModel)this).DynamicVars["FertileGroundPower"].BaseValue, ((CardModel)this).Owner.Creature, (CardModel)(object)this, false);
+		await PowerCmd.Apply<FertileGroundPower>(choiceContext, ((CardModel)this).Owner.Creature, ((CardModel)this).DynamicVars["FertileGroundPower"].BaseValue, ((CardModel)this).Owner.Creature, (CardModel)(object)this, false);
 	}
 
 	protected override void OnUpgrade()

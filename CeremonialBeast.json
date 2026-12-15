@@ -3,10 +3,10 @@
   "name": "Ceremonial Beast",
   "author": "TheCatchBat",
   "description": "A playable Ceremonial Beast character featuring Plow, Ringing, and card enchantments.",
-  "version": "v0.1.1",
+  "version": "v0.1.3",
   "has_pck": true,
   "has_dll": true,
-  "min_game_version": "0.113.0",
+  "min_game_version": "0.115.0",
   "dependencies": [
     {
       "id": "BaseLib",

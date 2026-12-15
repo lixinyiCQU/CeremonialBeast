@@ -40,6 +40,7 @@ public class FinalCeremony() : CeremonialBeastCard(1, CardType.Skill, CardRarity
             play);
 
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             Owner.Creature,
             hpLoss,
             Owner.Creature,

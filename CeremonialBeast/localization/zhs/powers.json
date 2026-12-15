@@ -122,5 +122,8 @@
     "CEREMONIALBEAST-RITUAL_RELAY_POWER.smartDescription":  "你的下一张牌会额外打出 [blue]{Amount}[/blue] 次，随后获得[gold]Ringing[/gold]。",
     "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.title":  "挺鹿走险",
     "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.description":  "本回合你打出的下一张牌后，进入[gold]Ringing[/gold]。",
-    "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.smartDescription":  "本回合你打出接下来的 [blue]{Amount}[/blue] 张牌后，进入[gold]Ringing[/gold]。"
+    "CEREMONIALBEAST-VIGOROUS_SWIFT_POWER.smartDescription":  "本回合你打出接下来的 [blue]{Amount}[/blue] 张牌后，进入[gold]Ringing[/gold]。",
+    "CEREMONIALBEAST-TIPHARETH_POWER.title":  "美丽",
+    "CEREMONIALBEAST-TIPHARETH_POWER.description":  "每当你回复生命时，其他存活玩家回复等同于实际回复量一半的生命（向上取整）。以此方式回复生命不会触发美丽。",
+    "CEREMONIALBEAST-TIPHARETH_POWER.smartDescription":  "每当你回复生命时，其他存活玩家回复等同于实际回复量一半的生命（向上取整）。以此方式回复生命不会触发美丽。"
 }

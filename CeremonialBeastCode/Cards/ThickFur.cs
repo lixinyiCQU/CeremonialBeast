@@ -37,6 +37,7 @@ public class ThickFur() : CeremonialBeastCard(1, CardType.Skill, CardRarity.Comm
         
         // 获得 Plow 状态
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars[nameof(PlowPower)].BaseValue, 
             Owner.Creature, 

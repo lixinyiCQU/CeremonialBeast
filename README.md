@@ -11,8 +11,8 @@ The project is currently in early development. Balance, localization, and compat
 ## Features
 
 - A complete playable character that reuses the original Ceremonial Beast scene, animations, and sound effects.
-- **91 card entries**, including starter cards, generated cards, Ancient cards, and co-op cards.
-- **10 relics**, **3 potions**, and **4 custom enchantments**.
+- **93 card entries**, including starter cards, generated cards, Ancient cards, and co-op cards.
+- **9 relics**, **3 potions**, and **4 custom enchantments**.
 - English and Simplified Chinese localization.
 - Multiplayer-aware card effects and combat hooks.
 
@@ -79,13 +79,13 @@ Edit `Directory.Build.props`, then build the C# project:
 dotnet build CeremonialBeast.csproj -c Release
 ```
 
-To export the Godot resources and produce `CeremonialBeast.pck`:
+Publish to export Godot resources and install the complete mod:
 
 ```powershell
 dotnet publish CeremonialBeast.csproj -c Release
 ```
 
-The project copies build output to `<Slay the Spire 2>/mods/CeremonialBeast/`.
+`dotnet build` compiles locally. After Godot exports the PCK successfully, `dotnet publish` installs the matching files in `<Slay the Spire 2>/mods/CeremonialBeast/`.
 
 For distribution, package only `CeremonialBeast.dll`, `CeremonialBeast.pck`, and `CeremonialBeast.json` from the game's `mods/CeremonialBeast/` directory after publishing. Build caches and development tools are not part of the player package.
 

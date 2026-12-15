@@ -27,6 +27,7 @@ public sealed class RitualRelay() : CeremonialBeastCard(2, CardType.Skill, CardR
 
         decimal extraPlays = base.DynamicVars[PlayCount].BaseValue - 1m;
         await PowerCmd.Apply<RitualRelayPower>(
+            choiceContext,
             play.Target,
             extraPlays,
             base.Owner.Creature,

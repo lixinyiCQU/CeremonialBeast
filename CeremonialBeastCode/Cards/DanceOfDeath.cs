@@ -28,6 +28,7 @@ public class DanceOfDeath() : CeremonialBeastCard(3, CardType.Attack, CardRarity
         DanceOfDeathPower.StoredDamage.Set(Owner.Creature, currentStoredDamage + DynamicVars.Damage.BaseValue);
 
         await PowerCmd.Apply<DanceOfDeathPower>(
+            choiceContext,
             Owner.Creature, 
             1m, 
             Owner.Creature, 

@@ -59,7 +59,7 @@ public sealed class DesperateRevival : CeremonialBeastCard
         
 
         // 获得再生状态
-        await PowerCmd.Apply<RegenPower>(base.Owner.Creature, base.DynamicVars["RegenPower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<RegenPower>(choiceContext, base.Owner.Creature, base.DynamicVars["RegenPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

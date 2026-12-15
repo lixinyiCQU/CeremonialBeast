@@ -36,6 +36,7 @@ public sealed class RunicBinding : CeremonialBeastCard
         decimal powerAmount = base.DynamicVars.Values.OfType<PowerVar<RunicBindingPower>>().First().BaseValue;
 
         await PowerCmd.Apply<RunicBindingPower>(
+            choiceContext,
             base.Owner.Creature, 
             powerAmount, 
             base.Owner.Creature, 

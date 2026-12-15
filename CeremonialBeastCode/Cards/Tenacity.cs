@@ -26,6 +26,7 @@ public class Tenacity() : CeremonialBeastCard(1, CardType.Power, CardRarity.Unco
     {
         // 施加专属的能力状态，并将动态变量（5点/升级后7点）作为 Amount 传递给状态
         await PowerCmd.Apply<TenacityPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars["BlockValue"].BaseValue, 
             Owner.Creature, 

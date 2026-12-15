@@ -24,6 +24,7 @@ public class Stampede() : CeremonialBeastCard(3, CardType.Skill, CardRarity.Unco
     {
         // 挂载重命名后的临时状态
         await PowerCmd.Apply<StampedeDrawListenerPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars.Energy.BaseValue, 
             Owner.Creature, 

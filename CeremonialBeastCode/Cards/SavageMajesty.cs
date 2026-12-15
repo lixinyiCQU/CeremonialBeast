@@ -48,6 +48,7 @@ public sealed class SavageMajesty : CeremonialBeastCard
         // 2. 施加群体虚弱
         // 使用 base.CombatState.HittableEnemies 确保只命中存活且可被选中的目标
         await PowerCmd.Apply<WeakPower>(
+            choiceContext,
             base.CombatState!.HittableEnemies, 
             base.DynamicVars["WeakPower"].BaseValue, 
             base.Owner.Creature, 
@@ -56,6 +57,7 @@ public sealed class SavageMajesty : CeremonialBeastCard
 
         // 3. 施加群体易伤
         await PowerCmd.Apply<VulnerablePower>(
+            choiceContext,
             base.CombatState.HittableEnemies, 
             base.DynamicVars["VulnerablePower"].BaseValue, 
             base.Owner.Creature, 

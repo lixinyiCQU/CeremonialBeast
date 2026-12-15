@@ -27,6 +27,7 @@ public sealed class Dormancy : CeremonialBeastCard
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         DormancyPower? power = await PowerCmd.Apply<DormancyPower>(
+            choiceContext,
             base.Owner.Creature,
             base.DynamicVars.Cards.BaseValue,
             base.Owner.Creature,

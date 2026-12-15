@@ -28,7 +28,7 @@ public sealed class BreakingChains : CeremonialBeastCard
         
 
         // 挂载《挣脱枷锁》状态，给予 1 层（即每回合 1 张 NOPE）
-        await PowerCmd.Apply<BreakingChainsPower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+        await PowerCmd.Apply<BreakingChainsPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

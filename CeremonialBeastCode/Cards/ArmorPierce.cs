@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers; // 引入官方状态库（易伤）
 using MegaCrit.Sts2.Core.ValueProps;
 using CeremonialBeast.CeremonialBeastCode.Powers; // 引入自定义状态库（Plow）
+using BeastCharacter = CeremonialBeast.CeremonialBeastCode.Character.CeremonialBeast;
 
 namespace CeremonialBeast.CeremonialBeastCode.Cards;
 
@@ -42,10 +43,15 @@ public class ArmorPierce() : CeremonialBeastCard(1, CardType.Attack, CardRarity.
         if (play.Target != null)
         {
             // 1. 结算基础物理伤害
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, play)
-                .Targeting(play.Target)
-                .Execute(choiceContext);
+            var attack = DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+                .FromCard(this, play)
+                .Targeting(play.Target);
+            if (Owner.Character is BeastCharacter)
+            {
+                attack.WithAttackerAnim("AntlerToss", Owner.Character.AttackAnimDelay)
+                    .WithAttackerFx(sfx: Owner.Character.AttackSfx);
+            }
+            await attack.Execute(choiceContext);
 
             // 2. 检测 Plow 层数是否 >= 3
             int plowStacks = base.Owner.Creature.GetPower<CeremonialBeast.CeremonialBeastCode.Powers.PlowPower>()?.Amount ?? 0;
@@ -54,6 +60,7 @@ public class ArmorPierce() : CeremonialBeastCard(1, CardType.Attack, CardRarity.
             {
                 // 满足条件，施加易伤
                 await PowerCmd.Apply<VulnerablePower>(
+                    choiceContext,
                     play.Target, 
                     DynamicVars["VulnerablePower"].BaseValue, 
                     base.Owner.Creature, 

@@ -11,6 +11,8 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using CeremonialBeast.CeremonialBeastCode.Powers;
 using Godot;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using BeastCharacter = CeremonialBeast.CeremonialBeastCode.Character.CeremonialBeast;
 
 namespace CeremonialBeast.CeremonialBeastCode.Cards;
@@ -32,7 +34,8 @@ public abstract class CeremonialBeastCard(int cost, CardType type, CardRarity ra
 
     public virtual RingingBehavior RingingInteractBehavior => RingingBehavior.Blocked;
 
-    protected virtual bool UsesPlowAnimationWhileRinging => false;
+    protected virtual bool UsesPlowAnimation => false;
+    protected virtual bool UsesChargeShield => false;
 
     protected override bool IsPlayable
     {
@@ -71,11 +74,12 @@ public abstract class CeremonialBeastCard(int cost, CardType type, CardRarity ra
     {
         bool alreadyInRinging = Owner?.Creature?.HasPower<RingingPower>() ?? false;
         bool entersRingingFromThisCard = !alreadyInRinging && this.Tags.Contains(CustomTags.Ringing);
-        bool usePlowAnimation = alreadyInRinging && UsesPlowAnimationWhileRinging;
+        bool usePlowAnimation = UsesPlowAnimation;
 
         if (this.Tags.Contains(CustomTags.Ringing))
         {
             await PowerCmd.Apply<RingingPower>(
+                choiceContext,
                 Owner!.Creature, 
                 1m, 
                 Owner.Creature, 
@@ -83,51 +87,78 @@ public abstract class CeremonialBeastCard(int cost, CardType type, CardRarity ra
             );
         }
 
-        if (Owner?.Creature != null && Owner.Character != null)
+        BeastChargeVfx? chargeShield = null;
+        try
         {
-            if (usePlowAnimation)
+            if (Owner?.Creature is { IsAlive: true } && Owner.Character != null)
             {
-                SfxCmd.Play(BeastCharacter.PlowSfx);
-                await CreatureCmd.TriggerAnim(Owner.Creature, "Plow", 0f);
-                await Cmd.Wait(0.5f); 
-            }
-            else
-            {
-                switch (this.Type)
+                if (usePlowAnimation)
                 {
-                    case CardType.Power:
-                        SfxCmd.Play(BeastCharacter.ShrillSfx);
-                        await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-                        break;
-                    case CardType.Skill:
-                    case CardType.Attack:
-                        break;
+                    SfxCmd.Play(BeastCharacter.PlowSfx);
+                    await CreatureCmd.TriggerAnim(Owner.Creature, "Plow", 0f);
+                    if (UsesChargeShield && Owner.Creature.GetCreatureNode() is { } chargeNode)
+                        chargeShield = BeastChargeVfx.Create(chargeNode);
+                    await Cmd.Wait(0.5f);
+                }
+                else if (Type == CardType.Power)
+                {
+                    SfxCmd.Play(BeastCharacter.ShrillSfx);
+                    await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
                 }
             }
-        }
 
-        await OnPlayCard(choiceContext, cardPlay);
+            // Visual cancellation must never skip or repeat the card's gameplay effects.
+            await OnPlayCard(choiceContext, cardPlay);
 
-        if (Owner?.Creature is { IsAlive: true } && entersRingingFromThisCard)
-        {
-            SfxCmd.Play(BeastCharacter.StunSfx);
-            await CreatureCmd.TriggerAnim(Owner.Creature, "Stun", 0.6f);
-        }
-        if (Owner?.Creature is { IsAlive: true } && alreadyInRinging)
-        {
-            if (usePlowAnimation)
+            if (usePlowAnimation && Owner?.Creature is { IsAlive: true } creature)
             {
                 await Cmd.Wait(0.2f, ignoreCombatEnd: true);
-                SfxCmd.Play(BeastCharacter.PlowEndSfx);
-                await CreatureCmd.TriggerAnim(Owner.Creature, "EndPlow", 0f);
-                var node = Owner.Creature.GetCreatureNode();
-                float duration = node?.SpineAnimation.GetCurrentAnimationDuration() ?? 0.65f;
-                await Cmd.Wait(duration, ignoreCombatEnd: true);
+                var node = creature.GetCreatureNode();
+                if (creature.IsAlive && GodotObject.IsInstanceValid(node) && node.IsInsideTree()
+                    && node.SpineAnimation.GetCurrentAnimationName() == "plow")
+                {
+                    if (GodotObject.IsInstanceValid(chargeShield))
+                        chargeShield.FadeOut();
+                    SfxCmd.Play(BeastCharacter.PlowEndSfx);
+                    await CreatureCmd.TriggerAnim(creature, "EndPlow", 0f);
+                    await WaitForPlowEnd(creature, node);
+                }
             }
-            if (Owner.Creature.HasPower<RingingPower>())
+
+            if (entersRingingFromThisCard && Owner?.Creature is { IsAlive: true } ringingCreature
+                && ringingCreature.HasPower<RingingPower>())
             {
-                await CreatureCmd.TriggerAnim(Owner.Creature, "Stun", 0.6f);
+                SfxCmd.Play(BeastCharacter.StunSfx);
+                await CreatureCmd.TriggerAnim(ringingCreature, "Stun", 0.6f);
             }
+        }
+        finally
+        {
+            if (GodotObject.IsInstanceValid(chargeShield))
+                chargeShield.QueueFree();
+        }
+    }
+
+    private static async Task WaitForPlowEnd(Creature creature, NCreature node)
+    {
+        // ponytail: bounded visual polling; use track-specific events if more actions need it.
+        float elapsed = 0f;
+        while (creature.IsAlive && GodotObject.IsInstanceValid(node) && node.IsInsideTree()
+            && node.SpineAnimation.GetCurrentAnimationName() == "plow_end" && elapsed < 3f)
+        {
+            float step = Mathf.Min(node.GetCurrentAnimationTimeRemaining(), 1f / 60f);
+            if (step <= 0f)
+                break;
+            try
+            {
+                if (!await Cmd.TryWait(step, node.DeathAnimCancelToken.Token, ignoreCombatEnd: true))
+                    break;
+            }
+            catch (OperationCanceledException) when (node.DeathAnimCancelToken.IsCancellationRequested)
+            {
+                break;
+            }
+            elapsed += step;
         }
     }
 

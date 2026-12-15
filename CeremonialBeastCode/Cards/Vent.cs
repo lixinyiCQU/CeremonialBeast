@@ -45,6 +45,7 @@ public class Vent() : CeremonialBeastCard(1, CardType.Attack, CardRarity.Uncommo
 
                 // 失去对应层数的 Plow (传入负数)
                 await PowerCmd.Apply<PlowPower>(
+                    choiceContext,
                     base.Owner.Creature, 
                     -DynamicVars["PlowCost"].BaseValue, 
                     base.Owner.Creature, 

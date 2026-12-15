@@ -42,6 +42,7 @@ public sealed class SacrificialStone() : CeremonialBeastCard(0, CardType.Skill, 
 
         // 获得 Plow 状态
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             base.Owner.Creature, 
             base.DynamicVars[nameof(PlowPower)].BaseValue, 
             base.Owner.Creature, 

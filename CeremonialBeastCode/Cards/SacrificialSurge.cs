@@ -36,7 +36,7 @@ public sealed class SacrificialSurge : CeremonialBeastCard
         await PlayerCmd.GainEnergy(base.DynamicVars.Energy.BaseValue, base.Owner);
 
         // 2. 挂载状态（层数为 1，代表下 1 张牌生效）
-        await PowerCmd.Apply<SacrificialSurgePower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+        await PowerCmd.Apply<SacrificialSurgePower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

@@ -32,6 +32,7 @@ public class SwiftHooves() : CeremonialBeastCard(1, CardType.Attack, CardRarity.
             // 2. 挂载延迟状态：下回合获得能量
             // 注意：EnergyVar 比较特殊，它的值必须通过 IntValue 取出
             await PowerCmd.Apply<EnergyNextTurnPower>(
+                choiceContext,
                 Owner.Creature, 
                 DynamicVars.Energy.IntValue, 
                 Owner.Creature, 
@@ -40,6 +41,7 @@ public class SwiftHooves() : CeremonialBeastCard(1, CardType.Attack, CardRarity.
 
             // 3. 挂载延迟状态：下回合抽牌
             await PowerCmd.Apply<DrawCardsNextTurnPower>(
+                choiceContext,
                 Owner.Creature, 
                 DynamicVars.Cards.BaseValue, 
                 Owner.Creature, 

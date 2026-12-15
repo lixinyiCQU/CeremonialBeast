@@ -27,7 +27,7 @@ public sealed class PainResonance : CeremonialBeastCard
         
         
         // 挂载痛苦共鸣状态，层数即为伤害值
-        await PowerCmd.Apply<PainResonancePower>(base.Owner.Creature, base.DynamicVars["PainResonancePower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<PainResonancePower>(choiceContext, base.Owner.Creature, base.DynamicVars["PainResonancePower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

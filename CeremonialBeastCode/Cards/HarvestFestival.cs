@@ -50,6 +50,7 @@ public sealed class HarvestFestival : CeremonialBeastCard
 
             // B. 挂载“下回合抽牌”的状态
             await PowerCmd.Apply<HarvestFestivalPower>(
+                choiceContext,
                 base.Owner.Creature, 
                 (decimal)finalAmount, 
                 base.Owner.Creature, 

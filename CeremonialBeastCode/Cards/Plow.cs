@@ -21,6 +21,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using CeremonialBeast.CeremonialBeastCode.Powers;
 using MegaCrit.Sts2.Core.Models;
 using BaseLib.Utils;
+using CeremonialBeast.CeremonialBeastCode.Character;
 
 namespace CeremonialBeast.CeremonialBeastCode.Cards;
 [Pool(typeof(MegaCrit.Sts2.Core.Models.CardPools.TokenCardPool))]
@@ -31,7 +32,7 @@ public sealed class Plow : CeremonialBeastCard
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     public override RingingBehavior RingingInteractBehavior => RingingBehavior.Require;
-    protected override bool UsesPlowAnimationWhileRinging => true;
+    protected override bool UsesPlowAnimation => true;
     protected override IEnumerable<IHoverTip> ExtraHoverTips => 
     [
         HoverTipFactory.FromPower<CeremonialBeast.CeremonialBeastCode.Powers.RingingPower>(),
@@ -53,26 +54,7 @@ public sealed class Plow : CeremonialBeastCard
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var targets = base.CombatState!.HittableEnemies;
-        bool facingRight = (Owner.Creature.GetCreatureNode()?.Body.Scale.X ?? -1f) < 0f;
-
-        NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(
-            NHorizontalLinesVfx.Create(new Color("BFFFC880"), 1.2, movingRightwards: facingRight));
-
-        await Cmd.Wait(0.5f);
-
-        NCombatRoom.Instance?.RadialBlur(facingRight ? VfxPosition.Right : VfxPosition.Left);
-        VfxCmd.PlayOnCreatureCenters(targets, "vfx/vfx_attack_blunt");
-
-        var firstTarget = targets.FirstOrDefault();
-        if (firstTarget != null)
-        {
-            NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NLineBurstVfx.Create(firstTarget));
-        }
-
-        NGame.Instance?.ScreenShake(
-            ShakeStrength.Strong,
-            ShakeDuration.Normal,
-            180f + Rng.Chaotic.NextFloat(-10f, 10f));
+        await BeastChargeVfx.PlayImpact(Owner.Creature, targets);
 
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
@@ -82,9 +64,10 @@ public sealed class Plow : CeremonialBeastCard
 
         NGame.Instance?.DoHitStop(ShakeStrength.Strong, ShakeDuration.Normal);
 
-        await PowerCmd.Apply<CeremonialBeast.CeremonialBeastCode.Powers.PlowPower>(base.Owner.Creature!, base.DynamicVars["PlowPower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<CeremonialBeast.CeremonialBeastCode.Powers.PlowPower>(choiceContext, base.Owner.Creature!, base.DynamicVars["PlowPower"].BaseValue, base.Owner.Creature, this);
 
         await PowerCmd.Apply<PlatingPower>(
+            choiceContext,
             base.Owner.Creature!, 
             base.DynamicVars["PlatingPower"].BaseValue, 
             base.Owner.Creature, 

@@ -18,6 +18,7 @@ public class BerserkerStance() : CeremonialBeastCard(1, CardType.Power, CardRari
     {
         // 施加狂暴姿态状态
         await PowerCmd.Apply<BerserkerStancePower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars["DamageBonus"].BaseValue, 
             Owner.Creature, 

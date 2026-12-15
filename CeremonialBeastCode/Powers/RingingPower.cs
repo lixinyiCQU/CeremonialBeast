@@ -23,7 +23,11 @@ public class RingingPower : CustomPowerModel
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.None;
     
-    public static readonly SpireField<ICombatState, int> RingingCountThisCombat = new(() => 0);
+    private static readonly SpireField<ICombatState, Dictionary<Creature, int>> RingingCounts = new(() => new());
+
+    public static int GetRingingCount(Creature creature) => creature.CombatState is { } combat
+        ? RingingCounts.Get(combat)!.GetValueOrDefault(creature)
+        : 0;
 
     public override bool ShouldPlay(CardModel card, AutoPlayType _)
     {
@@ -52,15 +56,14 @@ public class RingingPower : CustomPowerModel
         bool appliedByRingingCard = cardSource is CeremonialBeastCard card
             && card.Tags.Contains(CustomTags.Ringing);
 
-        if (base.Owner != null && !appliedByRingingCard)
+        if (base.Owner is { IsAlive: true } && !appliedByRingingCard)
         {
             SfxCmd.Play(BeastCharacter.StunSfx);
             await CreatureCmd.TriggerAnim(base.Owner, "Stun", 0f);
             await Cmd.Wait(0.4f);
         }
 
-        int currentCount = RingingCountThisCombat.Get(base.CombatState);
-        RingingCountThisCombat.Set(base.CombatState, currentCount + 1);
+        RingingCounts.Get(base.CombatState)![base.Owner] = GetRingingCount(base.Owner) + 1;
         
         var player = base.CombatState.Players.FirstOrDefault(p => p.Creature == base.Owner);
         if (player != null)
@@ -77,7 +80,7 @@ public class RingingPower : CustomPowerModel
     {
         await base.AfterRemoved(oldOwner);
 
-        if (oldOwner != null)
+        if (oldOwner.IsAlive && !oldOwner.HasPower<RingingPower>())
         {
             await CreatureCmd.TriggerAnim(oldOwner, "Unstun", 0f);
         }

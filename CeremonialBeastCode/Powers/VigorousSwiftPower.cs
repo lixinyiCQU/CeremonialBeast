@@ -29,7 +29,7 @@ public sealed class VigorousSwiftPower : CeremonialBeastPower
         Flash();
         if (!base.Owner.HasPower<RingingPower>())
         {
-            await PowerCmd.Apply<RingingPower>(base.Owner, 1m, base.Owner, cardPlay.Card);
+            await PowerCmd.Apply<RingingPower>(choiceContext, base.Owner, 1m, base.Owner, cardPlay.Card);
         }
 
         await PowerCmd.Decrement(this);

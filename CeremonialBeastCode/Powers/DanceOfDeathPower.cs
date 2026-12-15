@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Rooms;
 
 namespace CeremonialBeast.CeremonialBeastCode.Powers;
 
@@ -21,6 +22,19 @@ public class DanceOfDeathPower : CeremonialBeastPower
     public override PowerStackType StackType => PowerStackType.Counter;
     public static readonly SpireField<Creature, decimal> StoredDamage = new(() => 0m);
     public decimal RealDamage => StoredDamage.Get(base.Owner);
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        StoredDamage.Set(oldOwner, 0m);
+        return base.AfterRemoved(oldOwner);
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        StoredDamage.Set(base.Owner, 0m);
+        return base.AfterCombatEnd(room);
+    }
+
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target != base.Owner) return 1m;

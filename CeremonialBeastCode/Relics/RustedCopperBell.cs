@@ -22,13 +22,19 @@ public class RustedCopperBell : CeremonialBeastRelic
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.Static(StaticHoverTip.Block)];
 
-    public static readonly SpireField<ICombatState, bool> HasTriggeredThisCombat = new(() => false);
+    private bool _hasTriggeredThisCombat;
+
+    public override Task BeforeCombatStart()
+    {
+        _hasTriggeredThisCombat = false;
+        return Task.CompletedTask;
+    }
 
     public async Task TriggerBellEffect(PlayerChoiceContext? choiceContext, ICombatState combatState)
     {
-        if (HasTriggeredThisCombat.Get(combatState)) return;
+        if (_hasTriggeredThisCombat) return;
 
-        HasTriggeredThisCombat.Set(combatState, true);
+        _hasTriggeredThisCombat = true;
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, null);
     }
 }

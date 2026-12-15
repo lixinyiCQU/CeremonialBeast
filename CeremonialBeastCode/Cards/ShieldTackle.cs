@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using CeremonialBeast.CeremonialBeastCode.Powers;
+using CeremonialBeast.CeremonialBeastCode.Character;
 
 namespace CeremonialBeast.CeremonialBeastCode.Cards;
 
@@ -21,6 +22,8 @@ public sealed class ShieldTackle : CeremonialBeastCard
     ];
 
     public override bool GainsBlock => true;
+    protected override bool UsesPlowAnimation => true;
+    protected override bool UsesChargeShield => true;
 
     protected override HashSet<CardTag> CanonicalTags => [CustomTags.Ringing];
 
@@ -36,12 +39,14 @@ public sealed class ShieldTackle : CeremonialBeastCard
 
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await BeastChargeVfx.PlayImpact(Owner.Creature, base.CombatState!.HittableEnemies);
         int priorDamageEntryCount = CombatManager.Instance.History.Entries
             .OfType<DamageReceivedEntry>()
             .Count();
 
         await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
+            .WithNoAttackerAnim()
             .TargetingAllOpponents(base.CombatState!)
             .Execute(choiceContext);
 

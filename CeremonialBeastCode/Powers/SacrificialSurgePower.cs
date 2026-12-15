@@ -40,10 +40,10 @@ public sealed class SacrificialSurgePower : CeremonialBeastPower
             Flash();
 
             // 强制进入 Ringing 状态（层数为 1）
-            await PowerCmd.Apply<RingingPower>(base.Owner, 1m, base.Owner, null);
+            await PowerCmd.Apply<RingingPower>(context, base.Owner, 1m, base.Owner, null);
 
             // 消耗掉自身 1 层状态（如果减到 0，引擎底层会自动移除该状态）
-            await PowerCmd.Apply<SacrificialSurgePower>(base.Owner, -1m, base.Owner, null);
+            await PowerCmd.Apply<SacrificialSurgePower>(context, base.Owner, -1m, base.Owner, null);
         }
     }
 

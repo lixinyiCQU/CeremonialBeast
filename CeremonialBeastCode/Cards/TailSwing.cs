@@ -28,6 +28,7 @@ public class TailSwing() : CeremonialBeastCard(1, CardType.Skill, CardRarity.Unc
     {
         // 施加 TailSwingPower 给玩家自己
         await PowerCmd.Apply<TailSwingPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars[nameof(VulnerablePower)].BaseValue, 
             Owner.Creature, 

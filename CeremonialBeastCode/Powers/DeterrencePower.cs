@@ -39,7 +39,7 @@ public sealed class DeterrencePower : CeremonialBeastPower
                 foreach (var enemy in enemies)
                 {
                     // 2. 削减力量：给敌人施加“负数”的 StrengthPower
-                    await PowerCmd.Apply<StrengthPower>(enemy, -base.Amount, base.Owner, null);
+                    await PowerCmd.Apply<StrengthPower>(choiceContext, enemy, -base.Amount, base.Owner, null);
                 }
             }
 

@@ -24,7 +24,7 @@ public sealed class CeremonialFormPower : CeremonialBeastPower
         {
             Flash();
 
-            await PowerCmd.Apply<RingingPower>(base.Owner, 1m, base.Owner, null);
+            await PowerCmd.Apply<RingingPower>(choiceContext, base.Owner, 1m, base.Owner, null);
 
             int upgradedCount = Math.Min(UpgradedStacks, (int)base.Amount);
             int normalCount = (int)base.Amount - upgradedCount;

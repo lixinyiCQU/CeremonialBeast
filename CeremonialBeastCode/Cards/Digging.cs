@@ -29,6 +29,7 @@ public class Digging() : CeremonialBeastCard(1, CardType.Skill, CardRarity.Commo
     {
         // 第一步：获得 Plow 状态
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars[nameof(PlowPower)].BaseValue, 
             Owner.Creature, 

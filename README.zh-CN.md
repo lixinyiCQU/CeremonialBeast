@@ -11,8 +11,8 @@
 ## 内容特色
 
 - 完整的可玩角色，复用原版仪式兽的场景、动画和音效。
-- **91 项卡牌内容**，包括初始牌、衍生牌、先古牌与联机牌。
-- **10 件遗物**、**3 瓶药水**和**4 种自定义附魔**。
+- **93 项卡牌内容**，包括初始牌、衍生牌、先古牌与联机牌。
+- **9 件遗物**、**3 瓶药水**和**4 种自定义附魔**。
 - 完整的英文与简体中文本地化。
 - 支持联机环境的卡牌效果与战斗 Hook。
 
@@ -73,13 +73,13 @@ Copy-Item Directory.Build.props.example Directory.Build.props
 dotnet build CeremonialBeast.csproj -c Release
 ```
 
-导出 Godot 资源并生成 `CeremonialBeast.pck`：
+发布时导出 Godot 资源并安装整套 Mod：
 
 ```powershell
 dotnet publish CeremonialBeast.csproj -c Release
 ```
 
-项目会将构建结果复制到 `<Slay the Spire 2>/mods/CeremonialBeast/`。
+`dotnet build` 在仓库内编译。Godot 成功导出 PCK 后，`dotnet publish` 将同一批次的 Mod 文件安装到 `<Slay the Spire 2>/mods/CeremonialBeast/`。
 
 发布后，将游戏 `mods/CeremonialBeast/` 目录中的 `CeremonialBeast.dll`、`CeremonialBeast.pck` 和 `CeremonialBeast.json` 打包即可。玩家安装包不包含构建缓存或开发工具。
 

@@ -16,7 +16,7 @@ public static class PowerCmd
         CardModel? cardSource,
         bool silent = false) where T : PowerModel
     {
-        return MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<T>(
+        return Apply<T>(
             new ThrowingPlayerChoiceContext(),
             targets,
             amount,
@@ -25,6 +25,15 @@ public static class PowerCmd
             silent);
     }
 
+    public static Task<IReadOnlyList<T>> Apply<T>(
+        PlayerChoiceContext choiceContext,
+        IEnumerable<Creature> targets,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource,
+        bool silent = false) where T : PowerModel =>
+        MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<T>(choiceContext, targets, amount, applier, cardSource, silent);
+
     public static Task<T?> Apply<T>(
         Creature target,
         decimal amount,
@@ -32,7 +41,7 @@ public static class PowerCmd
         CardModel? cardSource,
         bool silent = false) where T : PowerModel
     {
-        return MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<T>(
+        return Apply<T>(
             new ThrowingPlayerChoiceContext(),
             target,
             amount,
@@ -40,6 +49,15 @@ public static class PowerCmd
             cardSource,
             silent);
     }
+
+    public static Task<T?> Apply<T>(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource,
+        bool silent = false) where T : PowerModel =>
+        MegaCrit.Sts2.Core.Commands.PowerCmd.Apply<T>(choiceContext, target, amount, applier, cardSource, silent);
 
     public static Task<T?> Apply<T>(
         Creature target,
@@ -57,7 +75,7 @@ public static class PowerCmd
         CardModel? cardSource,
         bool silent = false)
     {
-        return MegaCrit.Sts2.Core.Commands.PowerCmd.Apply(
+        return Apply(
             new ThrowingPlayerChoiceContext(),
             power,
             target,
@@ -66,6 +84,16 @@ public static class PowerCmd
             cardSource,
             silent);
     }
+
+    public static Task Apply(
+        PlayerChoiceContext choiceContext,
+        PowerModel power,
+        Creature target,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource,
+        bool silent = false) =>
+        MegaCrit.Sts2.Core.Commands.PowerCmd.Apply(choiceContext, power, target, amount, applier, cardSource, silent);
 
     public static Task Decrement(PowerModel power)
     {

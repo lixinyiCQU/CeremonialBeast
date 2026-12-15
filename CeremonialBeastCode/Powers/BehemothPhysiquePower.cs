@@ -22,7 +22,7 @@ public class BehemothPhysiquePower : CeremonialBeastPower
 
     public decimal RealReduction => StoredReduction.Get(base.Owner);
 
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != base.Owner)
         {

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GameAnimationSource Condition="'$(GameAnimationSource)' == ''">$(MSBuildThisFileDirectory)..\..\3-STS2 Resource&amp;SRC\src\Core\Animation</GameAnimationSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="AnimationStubs.cs" />
+    <Compile Include="..\CeremonialBeastCode\Character\BeastAnimator.cs" Link="Production\BeastAnimator.cs" />
+    <Compile Include="..\CeremonialBeastCode\Character\BeastPose.cs" Link="Production\BeastPose.cs" />
+    <Compile Include="$(GameAnimationSource)\AnimState.cs" Link="Game\AnimState.cs" />
+    <Compile Include="$(GameAnimationSource)\CreatureAnimator.cs" Link="Game\CreatureAnimator.cs" />
+  </ItemGroup>
+  <Target Name="CheckGameAnimationSource" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(GameAnimationSource)\CreatureAnimator.cs')"
+           Text="Game animation sources not found. Set -p:GameAnimationSource=PATH to the matching game's Core/Animation directory." />
+  </Target>
+</Project>

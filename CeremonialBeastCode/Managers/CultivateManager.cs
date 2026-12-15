@@ -23,6 +23,7 @@ namespace CeremonialBeast.CeremonialBeastCode.Managers
             {
                 // 触发核心效果：玩家获得 2 层 Plow
                 await PowerCmd.Apply<PlowPower>(
+                    choiceContext,
                     card.Owner.Creature, 
                     2m, 
                     card.Owner.Creature, 

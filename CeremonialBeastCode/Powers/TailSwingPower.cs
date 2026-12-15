@@ -37,6 +37,7 @@ public class TailSwingPower : CeremonialBeastPower
         {
             Flash();
             await PowerCmd.Apply<VulnerablePower>(
+                choiceContext,
                 targets,
                 base.Amount,
                 base.Owner,

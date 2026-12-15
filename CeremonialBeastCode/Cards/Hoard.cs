@@ -34,6 +34,7 @@ public class Hoard() : CeremonialBeastCard(1, CardType.Attack, CardRarity.Common
 
             // 2. 挂载我们重写后的保留状态
             await PowerCmd.Apply<HoardRetainPower>(
+                choiceContext,
                 Owner.Creature, 
                 DynamicVars["RetainAmount"].BaseValue, 
                 Owner.Creature, 

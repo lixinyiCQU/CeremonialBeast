@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://CeremonialBeast/shaders/ritual_circle.gdshader" id="1_circle"]
+[ext_resource type="Shader" path="res://CeremonialBeast/shaders/low_health_breath.gdshader" id="2_breath"]
+
+[sub_resource type="ShaderMaterial" id="Material_circle"]
+resource_local_to_scene = true
+shader = ExtResource("1_circle")
+
+[sub_resource type="ShaderMaterial" id="Material_breath"]
+resource_local_to_scene = true
+shader = ExtResource("2_breath")
+
+[sub_resource type="Gradient" id="Gradient_white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="Texture_white"]
+gradient = SubResource("Gradient_white")
+width = 1
+height = 1
+
+[node name="BeastStatus" type="Node2D"]
+
+[node name="RitualCircle" type="Polygon2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("Material_circle")
+texture = SubResource("Texture_white")
+polygon = PackedVector2Array(-230, -62, 230, -62, 230, 62, -230, 62)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="LowHealthBreath" type="Polygon2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+material = SubResource("Material_breath")
+texture = SubResource("Texture_white")
+polygon = PackedVector2Array(-10, -91, 190, -91, 190, 28, -10, 28)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)

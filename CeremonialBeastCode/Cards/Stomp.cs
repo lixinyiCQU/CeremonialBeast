@@ -37,10 +37,10 @@ public class Stomp() : CeremonialBeastCard(2, CardType.Attack, CardRarity.Basic,
             .Execute(choiceContext);
 
         // 2. 施加虚弱 (直接指令，不需要 Execute)
-        await PowerCmd.Apply<WeakPower>(play.Target!, DynamicVars[nameof(WeakPower)].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<WeakPower>(choiceContext, play.Target!, DynamicVars[nameof(WeakPower)].BaseValue, Owner.Creature, this);
 
         // 3. 施加易伤 (直接指令，不需要 Execute)
-        await PowerCmd.Apply<VulnerablePower>(play.Target!, DynamicVars[nameof(VulnerablePower)].BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, play.Target!, DynamicVars[nameof(VulnerablePower)].BaseValue, Owner.Creature, this);
 
     }
 

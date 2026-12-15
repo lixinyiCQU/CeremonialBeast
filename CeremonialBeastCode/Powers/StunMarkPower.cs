@@ -32,7 +32,7 @@ public class StunMarkPower : CeremonialBeastPower
         if (currentStacks >= 3)
         {
             // 1. 消耗 3 层印记（传入 -3 扣除层数）
-            await PowerCmd.Apply<StunMarkPower>([Owner], -3, Owner, null);
+            await PowerCmd.Apply<StunMarkPower>(choiceContext, [Owner], -3, Owner, null);
 
             // 2. 呼叫官方接口，直接击晕该敌人！
             await CreatureCmd.Stun(Owner);

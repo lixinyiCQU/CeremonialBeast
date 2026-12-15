@@ -183,5 +183,9 @@
     "CEREMONIALBEAST-SHARED_FURROW.title":  "犁分之痕",
     "CEREMONIALBEAST-SHARED_FURROW.description":  "所有玩家获得 {PlowPower:diff()} 层[gold]Plow[/gold]。",
     "CEREMONIALBEAST-RITUAL_RELAY.title":  "仪式递延",
-    "CEREMONIALBEAST-RITUAL_RELAY.description":  "另一名玩家的下一张牌将打出 {PlayCount:diff()} 次，随后其获得[gold]Ringing[/gold]。\n[gold]Ringing[/gold]。"
+    "CEREMONIALBEAST-RITUAL_RELAY.description":  "另一名玩家的下一张牌将打出 {PlayCount:diff()} 次，随后其获得[gold]Ringing[/gold]。\n[gold]Ringing[/gold]。",
+    "CEREMONIALBEAST-TIPHARETH.title":  "美丽",
+    "CEREMONIALBEAST-TIPHARETH.description":  "每当你回复生命时，其他存活玩家回复等同于实际回复量一半的生命（向上取整）。以此方式回复生命不会触发美丽。",
+    "CEREMONIALBEAST-GEBURAH.title":  "严厉",
+    "CEREMONIALBEAST-GEBURAH.description":  "将 [blue]1[/blue] 张[gold]{IfUpgraded:show:正义+|正义}[/gold]加入所有生命值低于或等于 [blue]50%[/blue] 的存活玩家的[gold]手牌[/gold]。"
 }

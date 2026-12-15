@@ -27,7 +27,7 @@ public sealed class AdaptiveBody : CeremonialBeastCard
         
         
         // 挂载适应躯体状态（传 1m 即可，因为层数会被隐藏）
-        await PowerCmd.Apply<AdaptiveBodyPower>(base.Owner.Creature, 1m, base.Owner.Creature, this);
+        await PowerCmd.Apply<AdaptiveBodyPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

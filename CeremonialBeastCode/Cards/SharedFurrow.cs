@@ -27,6 +27,7 @@ public sealed class SharedFurrow() : CeremonialBeastCard(1, CardType.Skill, Card
         foreach (Creature teammate in teammates)
         {
             await PowerCmd.Apply<PlowPower>(
+                choiceContext,
                 teammate,
                 base.DynamicVars[nameof(PlowPower)].BaseValue,
                 base.Owner.Creature,

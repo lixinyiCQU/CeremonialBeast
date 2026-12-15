@@ -31,7 +31,7 @@ public sealed class EndurePainPower : CeremonialBeastPower
             Flash();
             
             // 给自己施加 Plow 状态
-            await PowerCmd.Apply<PlowPower>(base.Owner, base.Amount, base.Owner, null);
+            await PowerCmd.Apply<PlowPower>(choiceContext, base.Owner, base.Amount, base.Owner, null);
         }
         
         // 将所有参数原封不动地传递给基类

@@ -36,7 +36,7 @@ public sealed class TillerShield : CeremonialBeastCard
         
         
         // 挂载耕耘护盾状态
-        await PowerCmd.Apply<TillerShieldPower>(base.Owner.Creature, base.DynamicVars["TillerShieldPower"].BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<TillerShieldPower>(choiceContext, base.Owner.Creature, base.DynamicVars["TillerShieldPower"].BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

@@ -77,7 +77,7 @@ public sealed class Harvest : CeremonialBeastCard
 
         if (amount > 0)
         {
-            await PowerCmd.Apply<PlowPower>(base.Owner.Creature, amount, base.Owner.Creature, this);
+            await PowerCmd.Apply<PlowPower>(choiceContext, base.Owner.Creature, amount, base.Owner.Creature, this);
         }
     }
 

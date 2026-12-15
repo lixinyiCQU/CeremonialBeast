@@ -37,6 +37,7 @@ public sealed class Quietude : CeremonialBeastCard
         // 为玩家施加一个只持续到本回合结束的“宁静之息”监听状态
         // 传递的数值为 3m，代表每剩余 1 费回复 3 点生命
         await PowerCmd.Apply<QuietudePower>(
+            choiceContext,
             base.Owner.Creature,
             base.DynamicVars[nameof(QuietudePower)].BaseValue,
             base.Owner.Creature,

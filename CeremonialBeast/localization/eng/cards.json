@@ -183,5 +183,9 @@
     "CEREMONIALBEAST-SHARED_FURROW.title":  "Shared Furrow",
     "CEREMONIALBEAST-SHARED_FURROW.description":  "ALL players gain {PlowPower:diff()} [gold]Plow[/gold].",
     "CEREMONIALBEAST-RITUAL_RELAY.title":  "Ritual Relay",
-    "CEREMONIALBEAST-RITUAL_RELAY.description":  "Another player\u0027s next card is played {PlayCount:diff()} times. Then they gain [gold]Ringing[/gold].\n[gold]Ringing[/gold]."
+    "CEREMONIALBEAST-RITUAL_RELAY.description":  "Another player\u0027s next card is played {PlayCount:diff()} times. Then they gain [gold]Ringing[/gold].\n[gold]Ringing[/gold].",
+    "CEREMONIALBEAST-TIPHARETH.title":  "Tiphareth",
+    "CEREMONIALBEAST-TIPHARETH.description":  "Whenever you heal HP, all other living players heal half that amount, rounded up. Healing shared this way does not trigger Tiphareth.",
+    "CEREMONIALBEAST-GEBURAH.title":  "Geburah",
+    "CEREMONIALBEAST-GEBURAH.description":  "Add a [gold]{IfUpgraded:show:Justice+|Justice}[/gold] to the [gold]Hand[/gold] of each living player at or below [blue]50%[/blue] HP."
 }

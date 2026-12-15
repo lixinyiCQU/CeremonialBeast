@@ -20,6 +20,7 @@ public class SacrificialStonePotion : CeremonialBeastPotion
     protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
     {
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             Owner.Creature, // 施加目标（玩家自己）
             3,              // 施加层数
             Owner.Creature, // 施加目标（玩家自己）

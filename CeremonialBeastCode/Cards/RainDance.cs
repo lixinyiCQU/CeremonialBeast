@@ -35,7 +35,7 @@ public sealed class RainDance : CeremonialBeastCard
     {
         // 由于力量和敏捷的层数在设计中是绑定的（都是 3 或 4），
         // 我们可以安全地将 Strength 的数值传递给延时 Power 作为它的层数
-        await PowerCmd.Apply<RainDancePower>(base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
+        await PowerCmd.Apply<RainDancePower>(choiceContext, base.Owner.Creature, base.DynamicVars.Strength.BaseValue, base.Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

@@ -44,8 +44,8 @@ public class PainReversal() : CeremonialBeastCard(2, CardType.Skill, CardRarity.
 
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        // ✨ 直接读取动态变量算好的数值，既简洁又保证了 UI 与实际效果绝对统一！
-        decimal lostHp = base.DynamicVars["LostHp"].BaseValue;
+        // Resolve from live state; autoplay and remote clients may never refresh the UI preview.
+        decimal lostHp = base.Owner.Creature.MaxHp - base.Owner.Creature.CurrentHp;
 
         if (lostHp > 0m && play.Target != null)
         {

@@ -25,6 +25,7 @@ public sealed class FatalLock : CeremonialBeastCard
     protected override async Task OnPlayCard(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<FatalLockPower>(
+            choiceContext,
             base.Owner.Creature,
             base.DynamicVars[nameof(FatalLockPower)].BaseValue,
             base.Owner.Creature,

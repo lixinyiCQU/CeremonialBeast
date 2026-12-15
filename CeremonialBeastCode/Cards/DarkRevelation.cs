@@ -40,6 +40,7 @@ public sealed class DarkRevelation : CeremonialBeastCard
         decimal powerAmount = base.DynamicVars.Values.OfType<PowerVar<DarkRevelationPower>>().First().BaseValue;
 
         await PowerCmd.Apply<DarkRevelationPower>(
+            choiceContext,
             base.Owner.Creature, 
             powerAmount, 
             base.Owner.Creature, 

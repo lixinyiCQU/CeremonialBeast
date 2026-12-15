@@ -23,6 +23,7 @@ public sealed class AccumulateManager : CustomSingletonModel
         }
 
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             cardPlay.Card.Owner.Creature,
             1m,
             cardPlay.Card.Owner.Creature,

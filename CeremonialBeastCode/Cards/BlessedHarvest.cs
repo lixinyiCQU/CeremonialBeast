@@ -32,6 +32,7 @@ public sealed class BlessedHarvest : CeremonialBeastCard
 
         // 挂载能力状态
         await PowerCmd.Apply<BlessedHarvestPower>(
+            choiceContext,
             base.Owner.Creature, 
             powerAmount, 
             base.Owner.Creature, 

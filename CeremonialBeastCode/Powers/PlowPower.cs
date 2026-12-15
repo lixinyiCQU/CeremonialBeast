@@ -45,23 +45,23 @@ public class PlowPower : CustomPowerModel
                     paleAntler.Flash();
 
                     _dexBonusThisTurn = stacks;
-                    await PowerCmd.Apply<DexterityPower>(Owner, stacks, Owner, null);
+                    await PowerCmd.Apply<DexterityPower>(choiceContext, Owner, stacks, Owner, null);
 
                     if (!Owner.HasPower<AdaptiveBodyPower>())
                     {
                         _strPenaltyThisTurn = stacks;
-                        await PowerCmd.Apply<StrengthPower>(Owner, -stacks, Owner, null);
+                        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, -stacks, Owner, null);
                     }
                 }
                 else
                 {
                     _strBonusThisTurn = stacks;
-                    await PowerCmd.Apply<StrengthPower>(Owner, stacks, Owner, null);
+                    await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, stacks, Owner, null);
 
                     if (!Owner.HasPower<AdaptiveBodyPower>())
                     {
                         _dexPenaltyThisTurn = stacks;
-                        await PowerCmd.Apply<DexterityPower>(Owner, -stacks, Owner, null);
+                        await PowerCmd.Apply<DexterityPower>(choiceContext, Owner, -stacks, Owner, null);
                     }
                 }
             }
@@ -74,7 +74,7 @@ public class PlowPower : CustomPowerModel
 
         if (side == Owner.Side)
         {
-            await RestoreActiveTurnModifiers(Owner);
+            await RestoreActiveTurnModifiers(Owner, choiceContext);
         }
     }
 
@@ -84,7 +84,7 @@ public class PlowPower : CustomPowerModel
 
         if (power == this && amount < 0m && HasActiveTurnModifiers)
         {
-            await RestoreLostPlowModifiers(-amount);
+            await RestoreLostPlowModifiers(-amount, choiceContext);
         }
     }
 
@@ -95,14 +95,14 @@ public class PlowPower : CustomPowerModel
         await RestoreActiveTurnModifiers(oldOwner);
     }
 
-    private async Task RestoreLostPlowModifiers(decimal lostStacks)
+    private async Task RestoreLostPlowModifiers(decimal lostStacks, PlayerChoiceContext choiceContext)
     {
         decimal remainingLoss = lostStacks;
 
         if (_strBonusThisTurn > 0)
         {
             decimal amountToRestore = decimal.Min(_strBonusThisTurn, remainingLoss);
-            await PowerCmd.Apply<StrengthPower>(Owner, -amountToRestore, Owner, null);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, -amountToRestore, Owner, null);
             _strBonusThisTurn -= amountToRestore;
             remainingLoss -= amountToRestore;
         }
@@ -112,7 +112,7 @@ public class PlowPower : CustomPowerModel
         if (_dexPenaltyThisTurn > 0)
         {
             decimal amountToRestore = decimal.Min(_dexPenaltyThisTurn, remainingLoss);
-            await PowerCmd.Apply<DexterityPower>(Owner, amountToRestore, Owner, null);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, Owner, amountToRestore, Owner, null);
             _dexPenaltyThisTurn -= amountToRestore;
             remainingLoss -= amountToRestore;
         }
@@ -122,7 +122,7 @@ public class PlowPower : CustomPowerModel
         if (_dexBonusThisTurn > 0)
         {
             decimal amountToRestore = decimal.Min(_dexBonusThisTurn, remainingLoss);
-            await PowerCmd.Apply<DexterityPower>(Owner, -amountToRestore, Owner, null);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, Owner, -amountToRestore, Owner, null);
             _dexBonusThisTurn -= amountToRestore;
             remainingLoss -= amountToRestore;
         }
@@ -132,34 +132,40 @@ public class PlowPower : CustomPowerModel
         if (_strPenaltyThisTurn > 0)
         {
             decimal amountToRestore = decimal.Min(_strPenaltyThisTurn, remainingLoss);
-            await PowerCmd.Apply<StrengthPower>(Owner, amountToRestore, Owner, null);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, amountToRestore, Owner, null);
             _strPenaltyThisTurn -= amountToRestore;
         }
     }
 
-    private async Task RestoreActiveTurnModifiers(Creature owner)
+    private async Task RestoreActiveTurnModifiers(Creature owner, PlayerChoiceContext? choiceContext = null)
     {
+        if (!owner.IsAlive)
+        {
+            _strBonusThisTurn = _dexPenaltyThisTurn = _dexBonusThisTurn = _strPenaltyThisTurn = 0m;
+            return;
+        }
+        choiceContext ??= new ThrowingPlayerChoiceContext();
         if (_strBonusThisTurn > 0)
         {
-            await PowerCmd.Apply<StrengthPower>(owner, -_strBonusThisTurn, owner, null);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, owner, -_strBonusThisTurn, owner, null);
             _strBonusThisTurn = 0m; 
         }
 
         if (_dexPenaltyThisTurn > 0)
         {
-            await PowerCmd.Apply<DexterityPower>(owner, _dexPenaltyThisTurn, owner, null);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, owner, _dexPenaltyThisTurn, owner, null);
             _dexPenaltyThisTurn = 0m; 
         }
 
         if (_dexBonusThisTurn > 0)
         {
-            await PowerCmd.Apply<DexterityPower>(owner, -_dexBonusThisTurn, owner, null);
+            await PowerCmd.Apply<DexterityPower>(choiceContext, owner, -_dexBonusThisTurn, owner, null);
             _dexBonusThisTurn = 0m;
         }
 
         if (_strPenaltyThisTurn > 0)
         {
-            await PowerCmd.Apply<StrengthPower>(owner, _strPenaltyThisTurn, owner, null);
+            await PowerCmd.Apply<StrengthPower>(choiceContext, owner, _strPenaltyThisTurn, owner, null);
             _strPenaltyThisTurn = 0m;
         }
     }
@@ -180,7 +186,7 @@ public class PlowPower : CustomPowerModel
                 return; 
             }
 
-            await PowerCmd.Apply<PlowPower>(base.Owner, -1m, base.Owner, null);
+            await PowerCmd.Apply<PlowPower>(choiceContext, base.Owner, -1m, base.Owner, null);
         }
     }
 

@@ -1,8 +1,8 @@
 # Ceremonial Beast：AI Agent 交接 README
 
-审计日期：2026-11-16。读者：接手项目的开发者及其 AI Agent。
+初始审计：2026-11-16；最近代码审查：2026-11-17。读者：接手项目的开发者及其 AI Agent。
 
-下一阶段目标是完善仪式兽的动作、音效、特效和动画衔接，并逐步建立程序化、可重复的开发与验证流程。本次交接仅编写文档，未实现下文提出的方案。不要把“建议”“待验证”当成已存在的功能或已复现的 Bug。
+下一阶段目标是完善仪式兽的动作、音效、特效和动画衔接，并逐步建立程序化、可重复的开发与验证流程。初始交接只编写了文档；后续工作区已实现下述状态机修复和圣盾冲锋示例。不要把“建议”“待验证”当成已存在的功能或已复现的 Bug。
 
 ## 1. 接手时先做这些事
 
@@ -19,7 +19,7 @@
 | 项目 | 审计时实况 |
 | --- | --- |
 | 仓库 | https://github.com/lixinyiCQU/CeremonialBeast |
-| 本地分支 / 交接前 HEAD | `main` / `13a13ec`，历史提交标题为 prepare v0.2.0 |
+| 本地分支 / 本轮修改基线 | `main` / `f9e881c`；动画与本轮审查修复尚未提交 |
 | 工作区 Mod 清单版本 | `v0.1.1`；最低游戏版本 `0.113.0` |
 | 实际安装 / 参考游戏 | `v0.113.1`，commit `d09d48e5` |
 | 工程 | Godot.NET.Sdk 4.5.1、目标 net9.0、Harmony |
@@ -27,12 +27,37 @@
 | RitsuLib | 当前 csproj 和 Mod 清单均未声明；不是本项目已接入的依赖 |
 | 初始化 | `CeremonialBeastCode/MainFile.cs` 中的 ModInitializer 与 Harmony.PatchAll |
 | 本地化 | `CeremonialBeast/localization/zhs`、`eng` |
-| 已有自动测试 / CI | 仓库中未发现 tests 或 .github/workflows；不要声称已有自动回归 |
+| 已有检查 / CI | `checks/Check-Repository.ps1` 汇总资产、状态机、卡牌、Hook、补丁与构建检查；无 CI、无游戏内自动回归 |
 | 创意工坊条目 | `3799429147`，https://steamcommunity.com/sharedfiles/filedetails/?id=3799429147 |
 
 历史提交标题、工作区清单版本和工坊版本不一定一致；不得根据标题自行把版本改为 v0.2.0。以当前文件及实际发布记录核对。
 
-审计时还有暂存及未暂存的资源、特效和兼容修改，部分动画实现不在上述 HEAD 中。**只有提交这篇 README，并不能让一个全新 clone 获得这些工作区修改。** 移交代码前，负责人需逐项审核这些改动，另作功能提交或完整工作区备份；本交接提交不替负责人接受这些变更。
+最初交接时的资源、特效和兼容修改已由 `f9e881c` 纳入 Git。当前状态机、圣盾冲锋和检查脚本属于后续工作区修改，以 `git status` 为准；用户已有的中文卡牌文本改动应保留，不能顺带覆盖或提交。
+
+### 2026-11-17 代码审查修复
+
+按 ponytail 原则修复已沿官方调用链确认的问题，保留模型 ID、卡牌费用和数值设计；未迁移框架或删除无法证明闲置的资源。
+
+| 问题 | 修复位置与行为 |
+| --- | --- |
+| 自动打出/联机端的失血伤害使用陈旧 UI 预览缓存 | `Cards/PainReversal.cs` 结算时读取实际生命差 |
+| 随机附魔可能选中诅咒等非法牌并抛异常 | `Cards/CeremonialHarvest.cs` 使用实际附魔模型的 CanEnchant 过滤 |
+| 两名仪式兽共享“你进入 Ringing 的次数” | `Powers/RingingPower.cs` 按战斗与 Creature 隔离；卡牌调用 GetRingingCount |
+| 两名玩家的铜铃互相消耗每战斗触发机会 | `Relics/RustedCopperBell.cs` 按遗物实例记录，战斗开始重置 |
+| 祈雨被其他玩家的回合开始提前触发 | `Powers/RainDancePower.cs` 只响应拥有者，并在等待前锁定触发 |
+| 巨兽化死亡清理可能复活或重入 Kill | `Powers/GigantificationPower.cs` 死者只还原最大生命，不设置当前生命 |
+| 献祭之血漏算致死攻击 | `Powers/SacrificeBloodPower.cs` 从 AfterDamageGiven 统计未格挡伤害 |
+| 死亡狂舞未触发伤害留到下一场战斗 | `Powers/DanceOfDeathPower.cs` 在移除及战斗结束清理 |
+| Plow 死亡清理给死者重新添加属性能力 | `Powers/PlowPower.cs` 死者只清零临时账本，保留活体恢复流程 |
+| 能力施加丢弃已有选牌上下文，嵌套自动出牌选牌可能抛异常 | `PowerCmd.cs` 显式上下文重载；卡牌、管理器和 Hook 传递已有上下文 |
+| 包围时将宠物和 FormVfx 按怪物方向翻转 | `Patches/SurroundedPowerPatch.cs` 只覆盖带角色标记的 Body，其余交还官方 |
+| Godot 导出失败仍报成功或误用旧 PCK | `CeremonialBeast.csproj` 失败即报错，新文件先写 pending，确认生成后替换原包 |
+| ModsPath 缺末尾斜杠时输出目录错误，本地路径配置被覆盖 | 构建目标补分隔符；路径发现仅为未设置属性赋默认值 |
+| 开发预览 PNG 随 all_resources 混入 PCK | `export_presets.cfg` 显式排除 artifacts；独立打开导出包核对，而非依赖 .gitignore |
+
+选择上下文规则：方法已有 `PlayerChoiceContext` 时必须原样转发；没有该参数的官方回调仍使用原接口，不用全局 Blocking 上下文改变联机调度。
+
+待验证而未改的风险：`ConcussiveBlow` 从全局伤害历史取最后一条记录，尚未找到本版本攻击中止后读取旧记录的必现步骤；`RunicBindingPower` 的临时减力量依赖施法者能力下回合归还，施法者死亡/能力移除时的预期归还时机需规则与实机核对。不要将这两项写成已修复或实机复现。
 
 本机目录关系：
 
@@ -63,15 +88,18 @@ E:/Project/1-SlayTheSpire2Modding/
 
 | 文件 | 负责什么 |
 | --- | --- |
-| `Character/CeremonialBeast.cs` | 角色资产入口、官方战斗场景加载、镜像缩放、动画状态机、状态特效 Attach |
+| `Character/CeremonialBeast.cs` | 角色资产入口、官方战斗场景加载、镜像缩放、状态特效 Attach |
+| `Character/BeastAnimator.cs` | 动作状态机、Ringing 返回姿态、死亡保护、Idle/Revive |
+| `Character/BeastPoseAnimator.cs` / `BeastPose.cs` | 在骨骼动画上叠加角顶击和低血喘气姿态，保留原有角色缩放与朝向 |
+| `Character/BeastChargeVfx.cs` | 跟随躯干的程序化护盾、共享冲撞命中特效、视觉节点清理 |
 | `Cards/CeremonialBeastCard.cs` | Ringing 标签应用时机、能力牌 Cast、Plow 起手/收尾、恢复 Ringing 姿态 |
-| `Cards/Plow.cs` | 横冲直撞的伤害、能力效果、速度线、模糊、震屏、线爆与顿帧 |
+| `Cards/Plow.cs` / `Cards/ShieldTackle.cs` | 共用冲撞视觉；分别保留原有能力效果和伤害转格挡计算 |
 | `Powers/RingingPower.cs` | 其他来源进入 Ringing、退出姿态、回合结束移除 |
-| `Character/BeastStatusVfx.cs` | 形态法阵、低血量鹿头、Shader 裁切、0.1 秒状态轮询 |
+| `Character/BeastStatusVfx.cs` | 战斗背景无关的脚下仪式环和口鼻气息，按角色实例控制淡入淡出 |
 | `Patches/PlayerPlowTargetsPatch.cs` | 官方冲撞目标骨骼点的本地/全局坐标转换、玩家死亡粒子变换 |
 | `Patches/SurroundedPowerPatch.cs` | 帝皇蟹等包围场景的左右翻转 |
 | `Patches/CharacterDeathSfxPatch.cs` | 玩家死亡音效替换；不负责死亡结算 |
-| `Patches/StaticMerchantCharacterPatch.cs` | 静态商店视觉兼容，当前影响范围需回归检查 |
+| `Patches/StaticMerchantCharacterPatch.cs` | 只为本 Mod 的 TextureRect 静态商店跳过 Spine 逻辑 |
 | `CeremonialBeast/scenes/character/*.tscn` | 商店和火堆静态展示，根节点附着官方类型脚本 |
 
 以上 C# 路径均相对 `CeremonialBeastCode/`。打开官方参考时，优先对照 `src/Core/Models/Monsters/CeremonialBeast.cs`、`Animation/CreatureAnimator.cs`、`Animation/AnimState.cs`、`Commands/CreatureCmd.cs`、`Commands/Builders/AttackCommand.cs` 和 `Nodes/Vfx/NCeremonialBeastVfx.cs`。
@@ -82,32 +110,38 @@ E:/Project/1-SlayTheSpire2Modding/
 
 | 命令触发器 | 骨骼 clip | 当前衔接 |
 | --- | --- | --- |
-| 初始状态 | `idle_loop` | 循环 |
-| Attack | `attack` | 回 idle_loop |
-| Cast | `shrill` | 回 idle_loop |
-| Hit / PlowHit | `hurt` | 回 idle_loop |
+| 初始状态 / Idle | `idle_loop` 或 `stun_loop` | 按实际 Ringing 选择循环 |
+| Attack | `attack` | 按实际 Ringing 回待机 |
+| AntlerToss | `attack` + 头肩姿态曲线 | 巨角挑飞、裂甲顶击共用，保留原有伤害结算 |
+| Cast | `shrill` | 按实际 Ringing 回待机 |
+| Hit / PlowHit | `hurt` | 按实际 Ringing 回待机 |
 | Stun | `stun` | 进入 stun_loop |
 | Ringing 待机 | `stun_loop` | 循环，代表本 Mod 的 Ringing 姿态 |
-| Unstun | `wake_up` | 回 idle_loop |
+| Unstun / Revive | `wake_up` | 按实际 Ringing 回待机 |
 | Plow / PlowCharge | `plow` | 等 EndPlow |
-| EndPlow | `plow_end` | 回 idle_loop，卡牌收尾还可能触发 Stun |
+| EndPlow | `plow_end` | 按实际 Ringing 回待机；新进入 Ringing 时保留 Stun 过渡 |
 | Dead | `die` | 终止动作 |
 | PlowDead | `plow_end_die` | 已注册，项目中未找到调用者 |
 
 `Attack` 是触发器，`attack` 是骨骼 clip，二者不是文件名。`StampMove`、`StompMove`、`CrushMove` 在官方仪式兽中复用 `attack`，不能假设存在同名独立 clip。
 
-当前 `EndPlow` **已注册为全局触发器**。`CeremonialBeastCard` **已读取 `GetCurrentAnimationDuration()`**，缺少时回退 0.65 秒；`Plow.cs` **已根据朝向调整速度线与径向模糊**。旧对话中“只有局部 EndPlow”“固定 0.65”“方向写死”的描述不能直接当作当前缺陷。
+当前 `EndPlow` 已注册为全局触发器。收尾等待观察 `plow_end` 当前轨道及剩余时间，死亡、动作替换、节点退出、即时模式可停止视觉等待，并有 3 秒上限；不会据此补打或跳过伤害。共享冲撞视觉根据朝向调整速度线与径向模糊。旧对话中“只有局部 EndPlow”“固定 0.65”“方向写死”的描述不能直接当作当前缺陷。
 
 ### 当前出牌时序
 
 ```text
 带 Ringing 标签：施加能力 -> 卡牌动作/效果 -> Stun -> stun_loop
 其他来源施加 Ringing：RingingPower.AfterApplied -> Stun
-移除 Ringing：AfterRemoved -> Unstun -> wake_up -> idle_loop
+存活时移除 Ringing：AfterRemoved -> Unstun -> wake_up -> idle_loop
+死亡时移除 Ringing：保留 Dead，不触发 Unstun
 
 横冲直撞：Plow/SFX -> 起手等待 -> 速度线/命中特效
   -> DamageCmd（WithNoAttackerAnim）-> Plow/Plating 效果
-  -> EndPlow/SFX -> 等当前动画时长 -> 若仍 Ringing，Stun -> stun_loop
+  -> EndPlow/SFX -> 有界等待当前收尾轨道 -> stun_loop 或 idle_loop
+
+圣盾冲锋：相同 Plow 起手 + 淡蓝色蜂窝护盾（跟随 body_front）
+  -> 共享命中特效 -> DamageCmd（WithNoAttackerAnim）
+  -> 按本次实际未格挡伤害获得格挡 -> EndPlow/护盾淡出 -> Ringing 姿态
 ```
 
 普通攻击通常由 `DamageCmd.Attack(...).FromCard(...)` 自动触发 Attack。手动播放动作后，要检查是否需 `WithNoAttackerAnim()`，避免第二条路径覆盖第一条。
@@ -120,12 +154,12 @@ E:/Project/1-SlayTheSpire2Modding/
 
 | 优先级 | 风险 | 先收集什么证据 |
 | --- | --- | --- |
-| P0 | 官方 `NCeremonialBeastVfx` 实现 IDeathDelayer，等待死亡粒子结束；缺事件或中断可能影响收尾 | 死亡 clip、deathParticles 事件、Finished 信号、DelayTask 与胜负结算日志 |
-| P1 | Hit/Attack/Cast 的后继仍为普通 idle，Ringing 主要靠出牌末尾重播 Stun 恢复 | Ringing 受击及连续出牌的逐段状态记录 |
-| P1 | Plow 收尾虽然读取时长，仍可能因中断、快进或战斗结束出现时序差异 | 当前 clip、总时长、剩余时长、取消/战斗结束时刻 |
+| 条件风险 | 官方 IDeathDelayer 等待仅在 shouldRemove=true 时执行；玩家普通死亡传 false，不据此认定玩家卡结算 | 保留 deathParticles/Finished 契约，实机观察死亡视觉及胜负结算 |
+| P1 待实机 | 已修复死亡清理 Unstun 覆盖 Dead，新增 Idle/Revive，动作按 Ringing 返回；9 组队列检查通过 | Ringing 死亡、无 Ringing 死亡后复活、受击及连续出牌录屏 |
+| P1 待实机 | Plow 已改为观察当前轨道、剩余时间并有界退出 | 普通/快速/即时、动作中断、最后敌人死亡、房间退出 |
 | P1 | PlowDead 无显式调用，常规 Dead 总走 die | 冲撞途中死亡是否应该使用专用 clip，及其完成信号 |
-| P2 | BeastStatusVfx.Attach 重复调用时可能重复创建 Timer/视觉节点 | 重建视觉、读档、切房后节点数量和是否正确释放 |
-| P2 | StaticMerchantCharacterPatch 根据首子节点类型跳过所有非 Spine 商店逻辑 | 对原版角色和其他 Mod 商店的影响 |
+| P2 待实机 | BeastStatusVfx.Attach 已增加重复挂载保护 | 重建视觉、读档、切房后节点数量和是否正确释放 |
+| P2 待实机 | StaticMerchantCharacterPatch 已限定本 Mod 商店场景 | 原版角色、其他 Mod 商店、本角色商店读档 |
 | P2 | 能力牌手动 ShrillSfx，加上 TriggerAnim 自动角色音效路径，可能叠音 | 实际播放事件与继承的 CustomCastSfx/CustomAttackSfx |
 
 不要用“删掉死亡等待”“吞掉异常”“强制设置已结束”掩盖死亡卡住。优先保证取消、节点释放及失败回退可结束，且只影响本角色。
@@ -207,7 +241,7 @@ E:/Project/1-SlayTheSpire2Modding/
 
 ## 7. 建议的下一阶段交付顺序
 
-以下均为待开发计划，不是本次已完成项。每一阶段应能独立回退和验收。
+以下是分阶段完成条件。本轮已实现状态机修复、圣盾冲锋视觉示例、队列检查和独立渲染入口；固定实战场景、完整卡牌断言和游戏内视觉验收仍待完成。每一阶段应能独立回退和验收。
 
 | 阶段 | 最小交付 | 完成条件 |
 | --- | --- | --- |
@@ -223,6 +257,51 @@ E:/Project/1-SlayTheSpire2Modding/
 计时优先顺序建议：可靠的当前动作完成/中断通知，或剩余时长；再使用经过验证的时长策略。所有等待必须有生命周期退出方式，超时只结束视觉等待，不能悄悄补打伤害或跳过伤害。
 
 ## 8. 自动化和验收：先小后大
+
+### 一次运行仓库检查
+
+```powershell
+.\checks\Check-Repository.ps1
+```
+
+此入口使用本机 Python 3（仅标准库）和 .NET，检查本地化 JSON 的语法及重复 key、具体模型标题和描述、默认卡图，再执行状态机、卡牌、Hook、补丁和构建检查，最后隔离编译 Mod。构建检查运行测试用导出器，核对失败提示和旧包保留行为。
+
+各 C# 检查链接实际生产文件，模拟游戏命令或原生引擎边界；不使用源码字符串断言冒充行为验证。`checks/.gdignore`、主工程 Compile Remove 和 PCK 排除共同隔离开发文件。依赖扫描可单独运行 `dotnet list CeremonialBeast.csproj package --vulnerable --include-transitive`；本轮 NuGet 公告源未报告当前依赖的已知漏洞，这不等于完整安全认证。
+
+### 当前可运行的状态机检查
+
+```powershell
+dotnet run --project checks/BeastAnimationChecks.csproj -c Release
+```
+
+该工程链接生产 `BeastAnimator.cs`、`BeastPose.cs` 与本机匹配版本的官方 `AnimState.cs`、`CreatureAnimator.cs`，用模拟边界检查动作队列、Ringing、死亡、复活、双实例隔离、角顶击曲线与低血阈值。换机器可通过 `-p:GameAnimationSource=PATH` 指定官方动画源码目录。检查工程从 Mod 编译及 PCK 中排除。
+
+### 程序化动画与独立渲染预览
+
+圣盾冲锋示例复用官方 `plow` / `plow_end`，护盾由 `scenes/vfx/charge_shield.tscn` 和 `shaders/charge_shield.gdshader` 生成，不含新位图或新骨骼 clip。官方库存中未找到接近参考视频的前方蜂窝屏障；速度线、线爆、模糊及实际格挡反馈仍复用官方 VFX。
+
+```powershell
+.\checks\Preview-Charge.ps1 -Facing Right -Animation plow -Time 1
+.\checks\Preview-Charge.ps1 -Facing Left -Animation plow -Time 1
+```
+
+脚本复制本机少量 Spine 运行库和仪式兽资源到新 TEMP 目录，在隐藏的独立 Godot 进程中渲染 PNG，输出图片路径；不启动游戏或修改存档。可通过 `-GodotPath`、`-ReferencePath` 指定本机路径，`-ShieldOnly` 单独预览护盾。运行时直接读取源图与骨骼，不需要编辑器导入。护盾 Surface 必须保留 1×1 原生白色 GradientTexture2D，保证 Polygon2D 的 UV 正确，只有 Shader 存在不足以保证实际可见。
+
+已确认可自动化组合现有 clip、骨骼挂点、Shader、SFX/VFX 和结束/中断策略。全新的肢体姿态仍需要兼容的骨骼动画资产。此预览验证原生骨骼和生产护盾资源的组合，不执行完整卡牌逻辑、官方战斗 VFX 事件或联机同步。
+
+在已启用开发控制台的专用测试局中，建议按以下顺序进行实机验证；这些步骤尚未在本轮游戏中执行：
+
+| 场景 | 操作 | 预期 |
+| --- | --- | --- |
+| 圣盾冲锋 | `card CEREMONIALBEAST-SHIELD_TACKLE` 后正常出牌 | 淡蓝色蜂窝盾随躯干移动，命中后按伤害转格挡，收尾进入 Ringing |
+| 角顶击 | 分别打出巨角挑飞、裂甲顶击 | 低头蓄力后向前顶击，返回普通或 Ringing 姿态 |
+| 仪式形态与低血 | 在非 Boss 战斗切换形态，并使生命跨过 25% | 脚下仪式环独立淡入淡出。低于 25% 时待机喘气，受击和出牌仍正常播放 |
+| 美丽 | 双人都获得美丽效果，让一人单独回复 1 点，随后测试过量治疗 | 队友回复实际治疗量的一半并向上取整，共享治疗不会继续传播 |
+| 严厉 | 对不同生命比例的玩家使用基础版及升级版 | 存活且生命不超过 50% 的玩家各得到一张自己拥有的正义或正义+ |
+| Ringing 受击 | 玩家回合执行 `power CEREMONIALBEAST-RINGING_POWER 1 0`，再 `damage 1 0`（索引先核对当前角色） | hurt 后回 stun_loop，能力仍存在 |
+| Ringing 死亡 | 双人测试中保持另一人存活，对处于 Ringing 的仪式兽造成致死伤害 | die 不被能力移除回调改成 wake_up |
+| 复活 | 无 Ringing 时死亡，再通过官方治疗/复活路径恢复 | wake_up 后恢复正确待机，无死亡末帧残留 |
+| 冲撞中断 | 连续出牌、冲撞中受击/死亡、最后敌人死亡，分别测试普通/快速/即时及左右朝向 | 视觉等待能结束、护盾无残留；伤害、格挡和层数与原卡牌规则一致 |
 
 ### 静态检查，不启动游戏
 
@@ -261,19 +340,18 @@ E:/Project/1-SlayTheSpire2Modding/
 
 ## 9. 构建、打包和发布边界
 
-当前 `dotnet build` 会自动复制 DLL/PDB/清单到游戏 mods；`dotnet publish` 还会调用 Godot 导出 PCK。执行命令前明确是否要更新正在使用的游戏安装。
+`dotnet build` 在仓库内编译。`dotnet publish` 调用 Godot，导出成功后才将 PCK、DLL、PDB 和清单写入目标目录。
 
-在未来获得构建授权后，可先从仓库目录执行隔离输出构建：
+验证发布包时可将 `ModsPath` 指向临时目录：
 
 ```powershell
 $checkMods = Join-Path ([IO.Path]::GetTempPath()) 'CeremonialBeast-agent-check/mods/'
-dotnet build CeremonialBeast.csproj -c Release "-p:ModsPath=$checkMods"
 dotnet publish CeremonialBeast.csproj -c Release "-p:ModsPath=$checkMods"
 ```
 
-明确指定 csproj，避免当前解决方案没有 Release 配置的问题。这只隔离输出复制目标，构建仍会恢复依赖并生成 `.godot` 等缓存，publish 会运行 Godot。
+明确指定 csproj，避免当前解决方案没有 Release 配置的问题。构建仍会恢复依赖并生成 `.godot` 等缓存，发布时 Godot 将文件输出到指定目录。
 
-`GodotPublish` 当前使用 `ContinueOnError="WarnAndContinue"`。所以进程或 C# 构建成功不代表资源导出成功：检查完整日志、PCK 更新时间/体积及所需资源是否真的在包内，并在游戏内验证。
+`GodotPublish` 会将导出错误作为构建失败；新包先导出到 `CeremonialBeast.pending.pck`，确认新文件存在后再替换正式 PCK，失败时保留原包。仍需检查完整日志、PCK 资源内容并在游戏内验证，C# 编译通过不代表动画正确。
 
 `BasicExport` 使用 all_resources。以后加入测试、开发插件、临时官方资源链接时，要正确排除它们；`.gitignore` 不负责 Godot 打包。不要把整套反编译游戏资源或游戏 DLL 提交、打包到 Mod 中。
 
@@ -292,7 +370,7 @@ CI 可先做无需游戏 DLL 的静态检查和纯逻辑测试。需要游戏的
 - 按 Creature/visuals 管理会话，处理取消、死亡、节点释放和重复注册。不能拿单机下有效的静态全局活动状态直接支持联机。
 - 脚本变更用结构化数据和明确目标路径。不要顺带递归清理工作区、Git 历史或用户存档。
 - 每项实现给出最小可运行检查和实机验证结果；没有运行就写“未运行”，不要把过去的编译成功说成当前代码已验证。
-- 本次仅审计公开源文件，没有编译或运行第三方仓库，也未在当前文档任务中重新构建本 Mod。
+- 第 5 节的公开项目审计没有编译或运行第三方仓库。本轮已执行本 Mod 的隔离 Release 构建和 PCK 导出；原生图形预览与游戏内验收应分别记录，不能混称实战验证。
 
 ## 11. 可直接交给下一位 Agent 的首轮任务
 

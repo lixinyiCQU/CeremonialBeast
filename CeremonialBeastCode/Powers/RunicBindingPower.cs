@@ -41,7 +41,7 @@ public class RunicBindingPower : CeremonialBeastPower
                 StrengthLostThisTurn.Set(enemy, currentLost + base.Amount);
 
                 // 2. 真实下发扣除力量的指令（注意传负数）
-                await PowerCmd.Apply<StrengthPower>(enemy, -base.Amount, base.Owner, null);
+                await PowerCmd.Apply<StrengthPower>(choiceContext, enemy, -base.Amount, base.Owner, null);
             }
         }
     }

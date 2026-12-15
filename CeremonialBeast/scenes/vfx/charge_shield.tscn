@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://CeremonialBeast/shaders/charge_shield.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shield"]
+resource_local_to_scene = true
+shader = ExtResource("1_shader")
+
+[sub_resource type="Gradient" id="Gradient_white"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_white"]
+gradient = SubResource("Gradient_white")
+width = 1
+height = 1
+
+[node name="ChargeShield" type="Node2D"]
+
+[node name="Surface" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_shield")
+texture = SubResource("GradientTexture_white")
+polygon = PackedVector2Array(-780, -600, -360, -600, -360, 440, -780, 440)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)

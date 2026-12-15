@@ -45,6 +45,8 @@ public class GigantificationPower : CeremonialBeastPower
         decimal newCurrentHp = Math.Max(1m, Math.Ceiling(creature.CurrentHp / multiplier));
 
         await CreatureCmd.SetMaxHp(creature, newMaxHp);
-        await CreatureCmd.SetCurrentHp(creature, Math.Min(newCurrentHp, newMaxHp));
+        // Death cleanup must not revive the owner; setting zero HP would re-enter Kill.
+        if (creature.IsAlive)
+            await CreatureCmd.SetCurrentHp(creature, Math.Min(newCurrentHp, newMaxHp));
     }
 }

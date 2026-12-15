@@ -40,6 +40,7 @@ public sealed class Wallow : CeremonialBeastCard
     {
         // 1. 获得再生状态
         await PowerCmd.Apply<RegenPower>(
+            choiceContext,
             base.Owner.Creature, 
             base.DynamicVars["RegenPower"].BaseValue, 
             base.Owner.Creature, 
@@ -48,6 +49,7 @@ public sealed class Wallow : CeremonialBeastCard
 
         // 2. 💡 调整 4：施加覆甲状态，使用 PowerCmd 而非 CreatureCmd.GainBlock
         await PowerCmd.Apply<PlatingPower>(
+            choiceContext,
             base.Owner.Creature, 
             base.DynamicVars["PlatingPower"].BaseValue, 
             base.Owner.Creature, 

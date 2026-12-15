@@ -18,6 +18,7 @@ public class Territorial() : CeremonialBeastCard(1, CardType.Power, CardRarity.U
     {
         // 施加专属的“领地意识”状态
         await PowerCmd.Apply<TerritorialPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars.Cards.BaseValue, 
             Owner.Creature, 

@@ -36,6 +36,7 @@ public class Crush() : CeremonialBeastCard(1, CardType.Attack, CardRarity.Common
 
         // 第二步：获得 Plow 状态 (直接指令，直接 await 即可)
         await PowerCmd.Apply<PlowPower>(
+            choiceContext,
             Owner.Creature, 
             DynamicVars[nameof(PlowPower)].BaseValue, 
             Owner.Creature, 
